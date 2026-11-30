@@ -1,8 +1,8 @@
 # Configuration and Uncertainty Sensitivity of DP-SGD Utility Recommendations Under Geographic Shift: A Reproducible ACS Decision Audit
 
 **Preprint draft, revised 30 November 2026. Not peer reviewed and not submitted.**
-Author names, affiliations, funding and declarations are placeholders to be
-completed and confirmed by the author (see Declarations).
+Author: **Ghobikan Aravindan**. Current affiliation, funding and other declarations
+are to be confirmed by the author (see Declarations).
 
 ## Abstract
 
@@ -567,13 +567,19 @@ or rerun the study.
 
 ## Declarations
 
-*To be completed and confirmed by the author before any public release:*
-author names and affiliations; author contributions; funding; competing
-interests; whether the MSc dissertation [8] has been deposited or otherwise
-disseminated, and how the target venue treats that; and disclosure of AI
-assistance. The study design, code, analysis and drafting
-were carried out with substantial assistance from an AI system (Claude Code).
-Authors remain responsible for every claim. No AI system is an author.
+**Author:** Ghobikan Aravindan (name verified against the 2023 dissertation;
+current affiliation and any co-authors require confirmation).
+
+**Prior work:** The author's 2023 MSc dissertation [8] is cited as research
+background. Its repository/deposit status has not been established.
+
+**AI assistance:** Generative AI (Claude Code) assisted with experimental
+design, implementation, analysis and manuscript preparation. The author
+is responsible for the final work.
+
+**To be completed before public submission:** current affiliations, author
+contributions, funding, competing interests, the dissertation's deposit status,
+and compliance with the chosen venue's disclosure policy.
 
 ## References
 
@@ -598,8 +604,8 @@ Authors remain responsible for every claim. No AI system is an author.
    36(7), 7806–7813. https://arxiv.org/abs/2111.04906
 8. Aravindan, G. (2023). *Balancing Privacy To Utility: A Survey of
    Differential Privacy and Noise Mechanisms in Health Insurance Data*.
-   Unpublished MSc dissertation (Data Science), School of Science and
-   Technology, City University, London.
+   MSc dissertation (Data Science), Division of Data Science, School of Science
+   and Technology, City University, London. Repository status unconfirmed.
 9. Ponomareva, N., Hazimeh, H., Kurakin, A., Xu, Z., Denison, C., McMahan,
    H. B., Vassilvitskii, S., Chien, S., Thakurta, A. (2023). *How to DP-fy ML:
    A Practical Guide to Machine Learning with Differential Privacy*. JAIR 77,
@@ -625,9 +631,10 @@ Authors remain responsible for every claim. No AI system is an author.
 17. Whitehouse, J., Wu, Z. S., Ramdas, A., Rogers, R. (2022). *Brownian Noise
     Reduction: Maximizing Privacy Subject to Accuracy Constraints*. NeurIPS.
     https://arxiv.org/abs/2206.07234
-18. Jiang, B., Zhang, W., Lu, D., Du, J., Sharma, S., Yan, Q. (2024). *Meeting
+18. Jiang, B., Zhang, W., Lu, D., Du, J., Sharma, S., Yan, Q. (2025). *Meeting
     Utility Constraints in Differential Privacy: A Privacy-Boosting Approach*.
-    arXiv preprint. https://arxiv.org/abs/2412.10612
+    IEEE Symposium on Security and Privacy, 3931–3949.
+    https://arxiv.org/abs/2412.10612
 19. Blanco-Justicia, A., Sánchez, D., Domingo-Ferrer, J., Muralidhar, K.
     (2023; online 2022). *A Critical Review on the Use (and Misuse) of
     Differential Privacy in Machine Learning*. ACM Computing Surveys 55(8).
