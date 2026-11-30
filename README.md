@@ -12,8 +12,9 @@ grid, with leakage-safe evaluation, repeated-seed uncertainty, empirical
 privacy audits, membership-inference attacks and group-fairness analysis —
 all reproduced by CI.
 
-**Publication status:** the historical PDF in `paper/` is a superseded
-manuscript, not the current benchmark or a submission-ready paper. See
+**Publication status:** the historical PDF is archived in `paper/archive/`
+and superseded. The current review manuscript is
+[`paper/submission/review_manuscript.tex`](paper/submission/review_manuscript.tex). See
 [`docs/PUBLICATION_STATUS.md`](docs/PUBLICATION_STATUS.md) for the corrected
 privacy boundary, completed ladder result, and remaining research requirements.
 

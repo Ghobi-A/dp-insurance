@@ -28,7 +28,7 @@ novelty and venue suitability are not confirmed, useful ACS certification is
 not established, and author/expert review is still required. Historical
 attack-branch requirements below remain separate from this utility paper.
 
-The historical PDF in `paper/` is superseded. Its proxy-heavy smoker task and
+The historical PDF (now in `paper/archive/`) is superseded. Its proxy-heavy smoker task and
 broad privacy/utility conclusions do not describe the corrected benchmark.
 The new editable draft is `paper/proxy_shift_manuscript.md`; it is distinct
 from the historical PDF. This repository is not yet a submission-ready paper,
