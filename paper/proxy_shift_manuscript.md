@@ -39,8 +39,9 @@ recommendation procedure itself is not differentially private.
 
 ## 1. Introduction
 
-Differentially private stochastic gradient descent (DP-SGD) [1] bounds what a
-trained model reveals about any one training record. Its formal privacy
+Differential privacy (DP) [31,32] limits how much any one record can change
+the distribution of an analysis's output. Differentially private stochastic
+gradient descent (DP-SGD) [1] applies this to model training. Its formal privacy
 budget is computed by an accountant such as Rényi DP [2]; we use the Opacus
 implementation [3]. In applied work the budget is rarely given in advance.
 A natural practice is to train a few candidates and choose the strongest
@@ -81,6 +82,23 @@ Most ingredients are established, as Section 2 explains. A reader should take
 away measured decision consequences on one public tabular task, with all
 artefacts released for checking, rather than a general rule.
 
+**Relationship to earlier work.** This study continues the author's MSc
+dissertation on privacy–utility trade-offs in health insurance data [30].
+That work compared custom input-perturbation noise across several supervised
+learners. Its original plan included DP-SGD and Rényi DP, but these were not
+completed because of implementation difficulties. It named tuning privacy
+parameters under Rényi DP to optimise utility as future work. Its
+perturbation experiments did not include formal privacy accounting, and its
+membership-inference experiments were withdrawn. The present paper takes up
+the unfinished objectives with accounted DP-SGD, RDP accounting [2] and
+protocols frozen before scoring. It also asks a different question. The
+dissertation compared predictive performance under added noise; this paper
+audits whether a utility-constrained choice of privacy budget survives
+distribution shift. That question, the uncertainty-aware decision rules and
+the held-out-state design are new here and were not proposed in the
+dissertation. No dissertation result, definition or dataset is reused; the
+insurance data do not appear in this paper.
+
 ## 2. Related work and scope of the contribution
 
 **Hyperparameters and clipping in DP-SGD.** Clipping norm, learning rate and
@@ -99,7 +117,11 @@ Mohapatra et al. [6] study "honest" tuning, in which the tuning process
 counts against the privacy budget.
 Accuracy First [13], Brownian Noise Reduction [14] and related work [15]
 choose privacy levels subject to accuracy requirements with formal
-guarantees. Our benchmark implements none of these mechanisms. It uses public
+guarantees. Blanco-Justicia et al. [29] argue that DP practice in ML is often
+"utility-first": parameters are tried until accuracy is acceptable, and the
+resulting loose budgets weaken the ex ante meaning of the guarantee. The rule
+we audit is a utility-first choice of this kind; we measure how reliable it
+is and do not endorse the ε it selects. Our benchmark implements none of these mechanisms. It uses public
 data and a non-private reference model, and it measures decision reliability
 only (Section 3).
 
@@ -530,9 +552,9 @@ notes.
 
 *To be completed and confirmed by the author before any public release:*
 author names and affiliations; author contributions; funding; competing
-interests; relationship to the author's earlier MSc work on the insurance
-dataset and whether that thesis counts as prior dissemination; and
-disclosure of AI assistance. The study design, code, analysis and drafting
+interests; whether the MSc dissertation [30] has been deposited or otherwise
+disseminated, and how the target venue treats that; and disclosure of AI
+assistance. The study design, code, analysis and drafting
 were carried out with substantial assistance from an AI system (Claude Code).
 Authors remain responsible for every claim. No AI system is an author.
 
@@ -611,3 +633,17 @@ Authors remain responsible for every claim. No AI system is an author.
     files*. https://www2.census.gov/programs-surveys/acs/data/pums/2018/1-Year/
 28. Clopper, C. J., Pearson, E. S. (1934). *The Use of Confidence or Fiducial
     Limits Illustrated in the Case of the Binomial*. Biometrika 26(4), 404–413.
+29. Blanco-Justicia, A., Sánchez, D., Domingo-Ferrer, J., Muralidhar, K.
+    (2023; online 2022). *A Critical Review on the Use (and Misuse) of
+    Differential Privacy in Machine Learning*. ACM Computing Surveys 55(8).
+    https://doi.org/10.1145/3547139
+30. Aravindan, G. (2023). *Balancing Privacy To Utility: A Survey of
+    Differential Privacy and Noise Mechanisms in Health Insurance Data*.
+    Unpublished MSc dissertation (Data Science), School of Science and
+    Technology, City University, London.
+31. Dwork, C., McSherry, F., Nissim, K., Smith, A. (2006). *Calibrating Noise to
+    Sensitivity in Private Data Analysis*. Theory of Cryptography Conference
+    (TCC), LNCS 3876, 265–284.
+32. Dwork, C., Kenthapadi, K., McSherry, F., Mironov, I., Naor, M. (2006). *Our
+    Data, Ourselves: Privacy via Distributed Noise Generation*. EUROCRYPT,
+    LNCS 4004, 486–503.
