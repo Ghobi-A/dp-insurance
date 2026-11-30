@@ -6,6 +6,12 @@ dissertation in Data Science, School of Science and Technology, City
 University, London (99 pages). It is cited as manuscript reference [8], as
 an MSc dissertation with repository/deposit status not yet established.
 
+**Availability.** The dissertation is not distributed with this repository
+and is not in a public repository. It is cited only as research background,
+so reviewers can see that this paper continues it; the page references below
+let the continuity claims be checked against it if it is requested from the
+author.
+
 **Rule applied.** Material from the dissertation enters the manuscript only
 where it serves a scientific purpose: research provenance, or a primary
 reference that the manuscript needed anyway. No dissertation result,
