@@ -45,7 +45,7 @@ Interpretive claims and their boundaries are reviewed in `REVIEWER_REPORT.md`.
 | 36 | 5.3 | Point fixed-recipe baseline yield | `still succeeded in 10/20 and 17/20 cases` | reports/configuration_selection/acs_*/cases.csv |
 | 37 | 5.3 | Primary yield contrast | `+1.00 (hashed) and +0.95 (digits)` | cases.csv; primary_result.json |
 | 38 | 5.3 | Supplementary conservative intervals | `[0.6065, 1.0000] and [0.5239, 0.9994]` | recomputed with dp.selection_inference.exact_paired_yield; supplementary_exact_yield.json |
-| 39 | 5.3 | Selected bounded cases, all policies and margins | `every one of the 915 selected bounded cases passed both test states` | reports/configuration_selection/acs_*/cases.csv |
+| 39 | 5.3 | Selected bounded cases, all policies and margins | `every one of the 915 selected bounded policy outcomes passed both test states` | reports/configuration_selection/acs_*/cases.csv |
 | 40 | 5.3 | Point selected failures at margin 0 | `4 of 154 selected digit cases failed (fixed recipe source-only 2, fixed recipe shift-aware 1, logistic 1) and none of 136 hashed cases did` | reports/configuration_selection/acs_*/cases.csv |
 | 41 | 5.3 | Clipping gap at norm 1 | `mean source clipping gap at ε = 2 was 0.02884` | reports/configuration_selection/acs_replication/metrics.csv (test source, base MLP, ε=2) |
 | 42 | 5.3 | Clipping gap at norm 5 and noise gaps | `At norm 5 it was 0.00010, while the added-noise gap rose from 0.00136 to 0.01153` | reports/configuration_selection/acs_replication/metrics.csv (test source, base MLP, ε=2) |

@@ -73,12 +73,11 @@
 \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
 \AtBeginDocument{\maketitle\begin{abstract}Practitioners who train with DP-SGD often pick a privacy budget by
 asking which candidate still meets a utility target on validation data.
-We audit how reliable such recommendations are. The setting is a
-public-data benchmark on the ACSIncome task. Validation-only rules
-choose the smallest per-candidate \(\varepsilon\) whose model stays
-within 0.03 AUC of a non-private reference and above an absolute AUC
-floor of 0.70. A choice counts as successful only if both held-out
-states also meet both constraints.
+We audit how reliable such recommendations are, in a public-data
+benchmark on ACSIncome. Validation-only rules choose the smallest
+per-candidate \(\varepsilon\) whose model stays within 0.03 AUC of a
+non-private reference and above an AUC floor of 0.70. A choice is
+successful only if both held-out states also meet both constraints.
 
 In a protocol fixed before external scoring (ACS 2017; California
 source, Oregon/Washington validation, Colorado/Utah test; 20 seeds; 840
@@ -86,24 +85,23 @@ model fits across two feature representations), the frozen primary rule
 searched one fixed recipe at clipping norm 1 with uncertainty bounds. It
 produced successful recommendations in 0/20 and 1/20 seed cases. Joint
 search over clipping norm and recipe succeeded in 20/20 under every
-validation rule. Validating on the shifted states added nothing over
-source-only search. Almost every recommendation that was made also
-passed externally, so yield differences come from abstention rather than
-transport failure.
+validation rule, and shift-aware validation added no yield. Almost every
+recommendation made also passed externally, so yield differences come
+from abstention.
 
 A 400-fit supplement shows that one fixed recipe at clipping norm 5
-already achieves 19/20 or 20/20 under the asymptotic bounds. Published
-automatic clipping (AUTO-S) under the same fixed schedule produced no
-bounded recommendation. The household-cluster sandwich bounds
-undercovered in a rare-label simulation: 173/199 = 0.869 simultaneous
-coverage against nominal 0.95. A conservative concentration bound
-covered every simulation but abstained on every ACS case.
+already achieves 19/20 or 20/20 under the asymptotic bounds. There,
+shift-aware validation gained one case in one representation, with an
+interval including zero. AUTO-S clipping under the same schedule
+produced no bounded recommendation. The household-cluster sandwich
+bounds undercovered in a rare-label simulation (173/199 = 0.869 against
+nominal 0.95). A conservative concentration bound covered every
+simulation but abstained on every ACS case.
 
-These are negative and replication-type findings. Recommendation
-availability here depends on clipping configuration and on the
-uncertainty rule, not on shift-aware validation. Each \(\varepsilon\) is
-a per-candidate training guarantee; the recommendation procedure itself
-is not differentially private.
+These are negative and replication-type findings: availability depends
+on clipping configuration and the uncertainty rule. Each \(\varepsilon\)
+is a per-candidate training guarantee; the recommendation procedure is
+not differentially private.
 \end{abstract}}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
@@ -125,11 +123,11 @@ is not differentially private.
 \hypertarget{introduction}{%
 \subsection{1. Introduction}\label{introduction}}
 
-Differential privacy (DP) {[}31,32{]} limits how much any one record can
+Differential privacy (DP) {[}1,2{]} limits how much any one record can
 change the distribution of an analysis's output. Differentially private
-stochastic gradient descent (DP-SGD) {[}1{]} applies this to model
+stochastic gradient descent (DP-SGD) {[}3{]} applies this to model
 training. Its formal privacy budget is computed by an accountant such as
-Rényi DP {[}2{]}; we use the Opacus implementation {[}3{]}. In applied
+Rényi DP {[}4{]}; we use the Opacus implementation {[}5{]}. In applied
 work the budget is rarely given in advance. A natural practice is to
 train a few candidates and choose the strongest privacy level that still
 meets a utility requirement on validation data. That decision has three
@@ -140,7 +138,7 @@ properties that are easy to overlook.
 \tightlist
 \item
   It depends on training configuration as well as noise. The clipping
-  norm and learning rate interact strongly in DP-SGD {[}5,6{]}, so ``the
+  norm and learning rate interact strongly in DP-SGD {[}6,7{]}, so ``the
   privacy cost'' measured at one configuration can be mostly a clipping
   cost.
 \item
@@ -177,7 +175,7 @@ mechanism, optimizer or inference method:
 \item
   evidence that, on the examined ACS splits, recommendation availability
   is governed by clipping configuration and the uncertainty rule, while
-  validating on shifted states adds no successful yield;
+  validating on shifted states adds no reliable successful yield;
 \item
   a calibration check showing that a standard asymptotic cluster bound
   undercovers in a rare-label scenario, and that a conservative
@@ -190,14 +188,14 @@ with all artefacts released for checking, rather than a general rule.
 
 \textbf{Relationship to earlier work.} This study continues the author's
 MSc dissertation on privacy-utility trade-offs in health insurance data
-{[}30{]}. That work compared custom input-perturbation noise across
+{[}8{]}. That work compared custom input-perturbation noise across
 several supervised learners. Its original plan included DP-SGD and Rényi
 DP, but these were not completed because of implementation difficulties.
 It named tuning privacy parameters under Rényi DP to optimise utility as
 future work. Its perturbation experiments did not include formal privacy
 accounting, and its membership-inference experiments were withdrawn. The
 present paper takes up the unfinished objectives with accounted DP-SGD,
-RDP accounting {[}2{]} and protocols frozen before scoring. It also asks
+RDP accounting {[}4{]} and protocols frozen before scoring. It also asks
 a different question. The dissertation compared predictive performance
 under added noise; this paper audits whether a utility-constrained
 choice of privacy budget survives distribution shift. That question, the
@@ -211,22 +209,22 @@ this paper.
 contribution}\label{related-work-and-scope-of-the-contribution}}
 
 \textbf{Hyperparameters and clipping in DP-SGD.} Clipping norm, learning
-rate and batch size are tightly coupled in DP-SGD {[}5,6{]}. Practical
+rate and batch size are tightly coupled in DP-SGD {[}6,7{]}. Practical
 guidance on DP training covers hyperparameter tuning and the reporting
-of privacy guarantees {[}4{]}. Automatic clipping such as AUTO-S {[}7{]}
-was proposed partly to remove the clipping-threshold choice. Simple
-models on good features are often strong private baselines {[}8{]}. Our
-finding that availability depends on clipping is therefore an instance
-of known behaviour, measured through a decision endpoint.
+of privacy guarantees {[}9{]}. Automatic clipping such as AUTO-S
+{[}10{]} was proposed partly to remove the clipping-threshold choice.
+Simple models on good features are often strong private baselines
+{[}11{]}. Our finding that availability depends on clipping is therefore
+an instance of known behaviour, measured through a decision endpoint.
 
 \textbf{Privacy of hyperparameter and budget selection.} Selecting among
 private candidates is itself a release that needs accounting
-{[}9,10,11{]}. Panda et al. {[}12{]} give accounted adaptive search and
-evaluate distribution shift. Mohapatra et al.~{[}6{]} study ``honest''
+{[}12,13,14{]}. Panda et al. {[}15{]} give accounted adaptive search and
+evaluate distribution shift. Mohapatra et al.~{[}7{]} study ``honest''
 tuning, in which the tuning process counts against the privacy budget.
-Accuracy First {[}13{]}, Brownian Noise Reduction {[}14{]} and related
-work {[}15{]} choose privacy levels subject to accuracy requirements
-with formal guarantees. Blanco-Justicia et al.~{[}29{]} argue that DP
+Accuracy First {[}16{]}, Brownian Noise Reduction {[}17{]} and related
+work {[}18{]} choose privacy levels subject to accuracy requirements
+with formal guarantees. Blanco-Justicia et al.~{[}19{]} argue that DP
 practice in ML is often ``utility-first'': parameters are tried until
 accuracy is acceptable, and the resulting loose budgets weaken the ex
 ante meaning of the guarantee. The rule we audit is a utility-first
@@ -236,13 +234,13 @@ mechanisms. It uses public data and a non-private reference model, and
 it measures decision reliability only (Section 3).
 
 \textbf{Model selection under shift.} Held-out-domain model selection is
-central in domain generalization {[}16{]}. The ACS/Folktables tasks were
-introduced partly for geographic and temporal shift evaluation {[}17{]}.
+central in domain generalization {[}20{]}. The ACS/Folktables tasks were
+introduced partly for geographic and temporal shift evaluation {[}21{]}.
 Connections between out-of-distribution generalization and privacy
-{[}18,19{]}, and unequal accuracy costs of DP {[}20{]}, are also
-established. Broad utility comparisons of DP placements exist {[}21{]}.
+{[}22,23{]}, and unequal accuracy costs of DP {[}24{]}, are also
+established. Broad utility comparisons of DP placements exist {[}25{]}.
 The same formal \(\varepsilon\) can yield different empirical privacy
-outcomes {[}22{]}. We study external \emph{utility} of a recommendation,
+outcomes {[}26{]}. We study external \emph{utility} of a recommendation,
 not memorization.
 
 \textbf{What is new here, and what is not.} We found no prior study with
@@ -261,7 +259,7 @@ The privacy statements in this paper are deliberately narrow.
 \textbf{What each \(\varepsilon\) covers.} Each DP-SGD candidate is
 trained with Poisson sampling, per-example clipping and Gaussian noise.
 The clipped noisy sum is normalized by the fixed expected batch size.
-The Opacus RDP accountant {[}2,3{]} reports achieved (\(\varepsilon\),
+The Opacus RDP accountant {[}4,5{]} reports achieved (\(\varepsilon\),
 \(\delta\) = \(10^{-5}\)) under add/remove adjacency. The protected unit
 is one person-row of the fixed 3,000-row training cohort. The feature
 map uses fixed public numeric bounds, category domains and hashing or
@@ -290,7 +288,7 @@ record, and prepared-record and raw-record adjacency coincide
   \emph{non-private} ordinary model trained on the same records, and
   with the other candidates, using validation AUC. If the training data
   were private, the recommendation (which candidate, and therefore which
-  \(\varepsilon\)) would itself be an unaccounted release {[}6,9,10{]}.
+  \(\varepsilon\)) would itself be an unaccounted release {[}7,12,13{]}.
   Neither the chosen model nor the decision carries the candidate's
   \(\varepsilon\) as an end-to-end guarantee.
 \item
@@ -341,10 +339,10 @@ effect.
 \subsubsection{4.2 Data and environments}\label{data-and-environments}}
 
 \textbf{ACSIncome.} We use the official ACS one-year person files for
-2018 (pilot) and 2017 (replication) {[}26,27{]}, with ACSIncome
+2018 (pilot) and 2017 (replication) {[}27,28{]}, with ACSIncome
 eligibility (age \textgreater{} 16, income \textgreater{} 100, hours
 \textgreater{} 0, weight \(\geq\) 1) and target income \textgreater{}
-\$50,000 {[}17{]}. Classification is unweighted; it is not
+\$50,000 {[}21{]}. Classification is unweighted; it is not
 survey-weighted population inference. Numeric features use fixed public
 bounds and categories use fixed domains. Occupation and birthplace use
 modulo hashing (primary) or a public decimal-digit one-hot code
@@ -394,9 +392,9 @@ model, so they are not independent trials.
 \subsubsection{4.4 Uncertainty for validation
 AUC}\label{uncertainty-for-validation-auc}}
 
-AUC and paired AUC differences use DeLong placement values {[}23{]}.
+AUC and paired AUC differences use DeLong placement values {[}29{]}.
 Influences are summed within households, and a cluster sandwich variance
-is formed {[}24{]}. One-sided t bounds with (clusters - 1) degrees of
+is formed {[}30{]}. One-sided t bounds with (clusters - 1) degrees of
 freedom are Bonferroni-adjusted over a family that is \textbf{common to
 every policy}: 2 endpoints × 12 candidates × 5 validation environments ×
 3 possible references = 360. The family covers all environments and
@@ -408,7 +406,7 @@ bounds for the sampled validation cohorts. They are not finite-sample or
 unseen-state guarantees.
 
 A conservative sensitivity uses the bounded-differences inequality
-{[}25{]}, conditioning on labels and household membership. With P
+{[}31{]}, conditioning on labels and household membership. With P
 positives, N negatives and household counts \(p_h, n_h\), replacing
 household h's scores moves AUC by at most
 \(c_h = p_h/P + n_h/N - p_h n_h/(PN)\). With
@@ -490,7 +488,7 @@ shift-aware minus bounded fixed-recipe (norm 1) source-only successful
 yield, at margin 0. Other contrasts are descriptive. The frozen paired t
 summary degenerates when all paired differences are equal. A
 supplementary conservative interval is therefore reported: the
-Bonferroni-combined difference of Clopper-Pearson {[}28{]} intervals for
+Bonferroni-combined difference of Clopper-Pearson {[}32{]} intervals for
 the two discordance probabilities. It was added during execution, before
 the decisions were inspected, and is labelled as supplementary.
 
@@ -621,11 +619,13 @@ Three features of Table 2 drive the interpretation.
 \item
   \textbf{Selected recommendations almost never failed.} Across all
   policies and all four safety margins, every one of the 915 selected
-  bounded cases passed both test states. Under point estimates at margin
-  0, 4 of 154 selected digit cases failed (fixed recipe source-only 2,
-  fixed recipe shift-aware 1, logistic 1) and none of 136 hashed cases
-  did. Yield differences therefore come from abstention, not from failed
-  transport.
+  bounded policy outcomes passed both test states. These outcomes are
+  strongly correlated, not independent observations: they come from the
+  same 40 seed cases and often select the same model. Per-policy counts
+  are in Table 2. Under point estimates at margin 0, 4 of 154 selected
+  digit cases failed (fixed recipe source-only 2, fixed recipe
+  shift-aware 1, logistic 1) and none of 136 hashed cases did. Yield
+  differences therefore come from abstention, not from failed transport.
 \item
   \textbf{The baseline is a known-sensitive configuration penalized by a
   common family.} At norm 1 the base MLP's mean source clipping gap at
@@ -656,7 +656,7 @@ This supplement was designed after the replication outcomes were known
 and reuses the 2017 split with new seeds 300-319. It is supplementary
 evidence, not independent confirmation. Each seed adds ten matched fits:
 one ordinary reference, three noise-free transformed controls, and DP
-candidates at norms 1 and 5 and under AUTO-S {[}7{]}. AUTO-S normalizes
+candidates at norms 1 and 5 and under AUTO-S {[}10{]}. AUTO-S normalizes
 each per-example gradient as \(g_i/(\lVert g_i \rVert_2 + 0.01)\), with
 unit sensitivity and the same noise and accounting. All share the base
 recipe, which is not retuned for AUTO-S. The Bonferroni family here is
@@ -809,14 +809,17 @@ clipping configuration and on how validation uncertainty is treated. At
 \(\varepsilon\) = 2, the stronger of the two budgets tested, source-only
 joint search found a passing candidate in every case. Once a
 recommendation exists, it transferred to the held-out states almost
-always. Shift-aware validation, proxy stress and automatic clipping
-added no successful yield over competent source-only search. Shift-aware
-validation sometimes recommended the weaker \(\varepsilon\) = 8 where
-source-only search had found an \(\varepsilon\) = 2 candidate that also
-passed externally. A noise-only reading of the norm-1 failures would be
-wrong. In the 2018 pilot more than half of per-example gradients were
-clipped at norm 1, and in the 2017 replication the base MLP's clipping
-gap alone nearly exhausted the tolerance.
+always. In the replication, shift-aware validation, proxy stress and
+automatic clipping added no successful yield over competent source-only
+search. In the supplement, shift-aware search gained one case of 20 in
+the digit representation (interval {[}-0.1961, 0.2793{]}), which is
+consistent with no effect and too small to establish a benefit.
+Shift-aware validation sometimes recommended the weaker \(\varepsilon\)
+= 8 where source-only search had found an \(\varepsilon\) = 2 candidate
+that also passed externally. A noise-only reading of the norm-1 failures
+would be wrong. In the 2018 pilot more than half of per-example
+gradients were clipped at norm 1, and in the 2017 replication the base
+MLP's clipping gap alone nearly exhausted the tolerance.
 
 \textbf{Practical implications.} Before attributing a utility shortfall
 to privacy noise, compare a clipping-only control at the same
@@ -824,7 +827,7 @@ configuration. Report abstention together with selected-case failures; a
 rule can trade one for the other without choosing better. Treat
 asymptotic AUC bounds as heuristics when classes are rare or clusters
 are few. If the data are private, account for the selection itself
-{[}6,9,10{]} and do not compare with a non-private reference trained on
+{[}7,12,13{]} and do not compare with a non-private reference trained on
 the same records.
 
 \textbf{Why the primary contrast is large.} The fixed baseline was the
@@ -852,21 +855,27 @@ search. The supplement's fixed norm-5 result makes this explicit.
 \item
   \textbf{Privacy.} Guarantees are per candidate and per realized cohort
   (Section 3). The selection procedure, non-private reference, cohort
-  construction and research release are not private.
+  construction and research release are not private. Noise comes from
+  seeded, non-cryptographic generators chosen for reproducibility, which
+  a deployment must not use.
 \item
   \textbf{Inference.} The sandwich bounds undercover in a rare-label
   scenario, and the concentration bound relies on assumptions that may
   fail for survey data. Neither models the ACS survey design.
 \item
-  \textbf{Design.} The external states and years of the supplement were
-  already known when it was designed, and the protocols are not
-  independently registered. Several descriptive contrasts are unadjusted
-  for multiplicity.
+  \textbf{Design.} The primary baseline (fixed recipe, norm 1) was
+  chosen with knowledge of the pilot, and under bounds it carries the
+  full search's 360-endpoint family, so the primary contrast is
+  design-dependent (Section 6). The supplement's states and year were
+  already known when it was designed, and no protocol is independently
+  registered. Several descriptive contrasts are unadjusted for
+  multiplicity.
 \item
-  \textbf{Numerical environment.} Seeds fix the experimental design.
-  Reproduction in another software environment matched the synthetic
-  stages exactly (see the reproducibility statement), but bitwise
-  agreement across builds is not guaranteed in general.
+  \textbf{Reproduction.} Seeds fix the experimental design, not every
+  floating-point result. A rerun in another software environment
+  reproduced all decisions, with numeric differences of at most 2.3e-6
+  (Section 8). That rerun used the authors' own code; it is not an
+  independent external reproduction.
 \end{itemize}
 
 \hypertarget{reproducibility-statement}{%
@@ -881,19 +890,28 @@ claim-to-evidence register maps each number in this paper to its
 artefact. A script recomputes those numbers from the raw rows and is
 part of the test suite.
 
-In an independent rerun for this revision (Python 3.11, torch 2.15.0,
-Opacus 1.6.0), the synthetic development (160 fits), synthetic
-confirmation (120 fits) and marginal interval calibration reproduced the
-committed metrics exactly. Committed summaries regenerated
-byte-identically from the saved runs. The outcome of the ACS reruns is
-recorded in the released review notes.
+For this revision every stage was rerun from its committed protocol in a
+different software environment (Python 3.11, torch 2.15.0, Opacus
+1.6.0), with Census archives downloaded afresh; all archive checksums
+matched. The synthetic stages, the 2018 pilot and the calibration
+simulations reproduced bit-for-bit. In the 2017 runs every selection,
+abstention and success outcome, and both primary results, were
+identical. Numeric values (AUCs, standard errors and bounds) differed by
+at most 2.3e-6, consistent with a few tied score pairs changing order.
+Recomputing every number in this paper from the rerun outputs gives the
+same values at the precision printed.
+
+This is a fresh computational rerun of the released code, carried out
+within the same AI-assisted workflow that produced the study. It is not
+an independent reproduction. No external researcher has yet
+reimplemented or rerun the study.
 
 \hypertarget{declarations}{%
 \subsection{Declarations}\label{declarations}}
 
 \emph{To be completed and confirmed by the author before any public
 release:} author names and affiliations; author contributions; funding;
-competing interests; whether the MSc dissertation {[}30{]} has been
+competing interests; whether the MSc dissertation {[}8{]} has been
 deposited or otherwise disseminated, and how the target venue treats
 that; and disclosure of AI assistance. The study design, code, analysis
 and drafting were carried out with substantial assistance from an AI
@@ -907,6 +925,14 @@ system is an author.
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
+  Dwork, C., McSherry, F., Nissim, K., Smith, A. (2006).
+  \emph{Calibrating Noise to Sensitivity in Private Data Analysis}.
+  Theory of Cryptography Conference (TCC), LNCS 3876, 265-284.
+\item
+  Dwork, C., Kenthapadi, K., McSherry, F., Mironov, I., Naor, M. (2006).
+  \emph{Our Data, Ourselves: Privacy via Distributed Noise Generation}.
+  EUROCRYPT, LNCS 4004, 486-503.
+\item
   Abadi, M., Chu, A., Goodfellow, I., McMahan, H. B., Mironov, I.,
   Talwar, K., Zhang, L. (2016). \emph{Deep Learning with Differential
   Privacy}. ACM CCS, 308-318. https://arxiv.org/abs/1607.00133
@@ -918,12 +944,6 @@ system is an author.
   \emph{Opacus: User-Friendly Differential Privacy Library in PyTorch}.
   \url{https://arxiv.org/abs/2109.12298}
 \item
-  Ponomareva, N., Hazimeh, H., Kurakin, A., Xu, Z., Denison, C.,
-  McMahan, H. B., Vassilvitskii, S., Chien, S., Thakurta, A. (2023).
-  \emph{How to DP-fy ML: A Practical Guide to Machine Learning with
-  Differential Privacy}. JAIR 77, 1113-1201.
-  https://arxiv.org/abs/2303.00654
-\item
   Morsbach, F., Reubold, J., Strufe, T. (2024). \emph{R+R: Understanding
   Hyperparameter Effects in DP-SGD}. ACSAC.
   https://arxiv.org/abs/2411.02051
@@ -932,6 +952,17 @@ system is an author.
   \emph{The Role of Adaptive Optimizers for Honest Private
   Hyperparameter Selection}. AAAI, 36(7), 7806-7813.
   https://arxiv.org/abs/2111.04906
+\item
+  Aravindan, G. (2023). \emph{Balancing Privacy To Utility: A Survey of
+  Differential Privacy and Noise Mechanisms in Health Insurance Data}.
+  Unpublished MSc dissertation (Data Science), School of Science and
+  Technology, City University, London.
+\item
+  Ponomareva, N., Hazimeh, H., Kurakin, A., Xu, Z., Denison, C.,
+  McMahan, H. B., Vassilvitskii, S., Chien, S., Thakurta, A. (2023).
+  \emph{How to DP-fy ML: A Practical Guide to Machine Learning with
+  Differential Privacy}. JAIR 77, 1113-1201.
+  https://arxiv.org/abs/2303.00654
 \item
   Bu, Z., Wang, Y.-X., Zha, S., Karypis, G. (2023). \emph{Automatic
   Clipping: Differentially Private Deep Learning Made Easier and
@@ -968,6 +999,11 @@ system is an author.
   Privacy-Boosting Approach}. arXiv preprint.
   https://arxiv.org/abs/2412.10612
 \item
+  Blanco-Justicia, A., Sánchez, D., Domingo-Ferrer, J., Muralidhar, K.
+  (2023; online 2022). \emph{A Critical Review on the Use (and Misuse)
+  of Differential Privacy in Machine Learning}. ACM Computing Surveys
+  55(8). \url{https://doi.org/10.1145/3547139}
+\item
   Gulrajani, I., Lopez-Paz, D. (2021). \emph{In Search of Lost Domain
   Generalization}. ICLR. https://arxiv.org/abs/2007.01434
 \item
@@ -994,6 +1030,14 @@ system is an author.
   C., Forsyth, D. (2025). \emph{Empirical Privacy Variance}. ICML, PMLR
   267, 24761-24804. https://arxiv.org/abs/2503.12314
 \item
+  U.S. Census Bureau. \emph{American Community Survey 2017 1-Year PUMS
+  person files}.
+  https://www2.census.gov/programs-surveys/acs/data/pums/2017/1-Year/
+\item
+  U.S. Census Bureau. \emph{American Community Survey 2018 1-Year PUMS
+  person files}.
+  https://www2.census.gov/programs-surveys/acs/data/pums/2018/1-Year/
+\item
   DeLong, E. R., DeLong, D. M., Clarke-Pearson, D. L. (1988).
   \emph{Comparing the Areas under Two or More Correlated Receiver
   Operating Characteristic Curves: A Nonparametric Approach}. Biometrics
@@ -1005,35 +1049,9 @@ system is an author.
   McDiarmid, C. (1989). \emph{On the Method of Bounded Differences}.
   Surveys in Combinatorics, LMS Lecture Note Series 141, 148-188.
 \item
-  U.S. Census Bureau. \emph{American Community Survey 2017 1-Year PUMS
-  person files}.
-  https://www2.census.gov/programs-surveys/acs/data/pums/2017/1-Year/
-\item
-  U.S. Census Bureau. \emph{American Community Survey 2018 1-Year PUMS
-  person files}.
-  https://www2.census.gov/programs-surveys/acs/data/pums/2018/1-Year/
-\item
   Clopper, C. J., Pearson, E. S. (1934). \emph{The Use of Confidence or
   Fiducial Limits Illustrated in the Case of the Binomial}. Biometrika
   26(4), 404-413.
-\item
-  Blanco-Justicia, A., Sánchez, D., Domingo-Ferrer, J., Muralidhar, K.
-  (2023; online 2022). \emph{A Critical Review on the Use (and Misuse)
-  of Differential Privacy in Machine Learning}. ACM Computing Surveys
-  55(8). \url{https://doi.org/10.1145/3547139}
-\item
-  Aravindan, G. (2023). \emph{Balancing Privacy To Utility: A Survey of
-  Differential Privacy and Noise Mechanisms in Health Insurance Data}.
-  Unpublished MSc dissertation (Data Science), School of Science and
-  Technology, City University, London.
-\item
-  Dwork, C., McSherry, F., Nissim, K., Smith, A. (2006).
-  \emph{Calibrating Noise to Sensitivity in Private Data Analysis}.
-  Theory of Cryptography Conference (TCC), LNCS 3876, 265-284.
-\item
-  Dwork, C., Kenthapadi, K., McSherry, F., Mironov, I., Naor, M. (2006).
-  \emph{Our Data, Ourselves: Privacy via Distributed Noise Generation}.
-  EUROCRYPT, LNCS 4004, 486-503.
 \end{enumerate}
 
 \end{document}

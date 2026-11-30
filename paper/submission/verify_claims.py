@@ -256,7 +256,7 @@ def replication(claims: list[Claim]) -> None:
     if bounded_failed:
         raise AssertionError("a selected bounded case failed externally")
     claims.append(Claim("5.3", "Selected bounded cases, all policies and margins",
-                        f"every one of the {bounded_selected} selected bounded cases passed both test states",
+                        f"every one of the {bounded_selected} selected bounded policy outcomes passed both test states",
                         "reports/configuration_selection/acs_*/cases.csv"))
     p0 = {r: c[(~c.uncertainty_bounds) & (c.safety_margin == 0) & c.selected] for r, c in cases.items()}
     dfail = p0["digits"][p0["digits"].failed_any].policy.value_counts()
