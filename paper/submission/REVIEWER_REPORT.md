@@ -156,8 +156,8 @@ accuracy of detail. "Fixed" means fixed in this revision.
    with the MSc relationship and contained project-management text ("Before
    submission, assess…", "No automated script can guarantee…", venue
    speculation). It also had repository-relative links that are dead in a PDF.
-   *Fix:* removed. The MSc relationship moves to Declarations for the author
-   to complete.
+   *Fix:* project-management text removed. Research continuity is retained as
+   a short Introduction paragraph; publication declarations are separate.
 10. **Matched candidates are not independent (fixed).** All fits in a seed
    share initialization, Poisson batches and the noise seed. That is good for
    paired comparison but means candidates are not independent draws. The
@@ -167,9 +167,9 @@ accuracy of detail. "Fixed" means fixed in this revision.
 
 11. Bagdasaryan et al. was missing co-author Poursaeed and its venue (NeurIPS
     2019). Fixed.
-12. `docs/CONFIGURATION_SELECTION_LITERATURE.md` lists Jiang et al. as
-    IEEE S&P 2025; only the arXiv preprint could be confirmed. The manuscript
-    cites the preprint. Verify before final submission.
+12. Jiang et al. is confirmed as *2025 IEEE Symposium on Security and Privacy*,
+    pp. 3931–3949, using the IEEE S&P programme and DBLP's conference record.
+    Manuscript reference [18] has been corrected from a 2024 preprint citation.
 13. The calibration figure's legend overlapped the concentration bars. The
     supplementary figure lacked fixed norm 5. *Fix:* vector figures redrawn
     from committed data by `paper/figures/make_manuscript_figures.py`;
@@ -180,7 +180,9 @@ accuracy of detail. "Fixed" means fixed in this revision.
     Fixed.
 16. The page header read "Research draft – not submitted, 1 October 2026", and
     "Anonymous authors" stood in for author names in a non-anonymous preprint.
-    Updated to a dated preprint header and an explicit author placeholder.
+    Updated to a dated preprint header. The manuscript now identifies
+    Ghobikan Aravindan using the 2023 dissertation title page, while retaining
+    the current-affiliation confirmation requirement.
 17. A grammar error in the uncertainty paragraph ("Variance sums record
     influences … then uses"). Rewritten.
 18. Regenerating committed SVG/PNG figures with matplotlib 3.11 changes
@@ -236,8 +238,11 @@ user's constraints, justifies a new experiment for this preprint.
   undercovers in a rare-label scenario, and the concentration bound abstains.
   The paper reports this as a finding and must not be read as offering a
   selector.
-* **Declarations.** Authorship, affiliations, funding, conflicts, AI-use
-  disclosure and the MSc prior-dissemination question are for the author.
+* **Declarations.** The author name is source-verified against the 2023 MSc
+  dissertation. Current affiliation, co-authorship, contributions, funding,
+  conflicts, final venue-compliant AI disclosure and MSc deposit status remain
+  for the author. The AI-use statement is concise but retains all material
+  activity categories (design, implementation, analysis, manuscript preparation).
 
 ## Statistical and privacy checklist
 
