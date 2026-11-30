@@ -65,29 +65,31 @@ is listed.
 
 ## 3. Authorship and declarations
 
-- [ ] **(you)** Author names, order and affiliations, and any co-authors'
-      consent. Replace the placeholder in
-      `research/configuration_selection/build_review_pdf.py`.
+### Details established from the original 2023 dissertation (source-verified, not author approvals)
+
+- **Author's full name:** Ghobikan Aravindan (title pages and signed declaration).
+- **Qualification / year:** MSc in Data Science, 2023.
+- **Dissertation title:** *Balancing Privacy To Utility: A Survey of Differential Privacy and Noise Mechanisms in Health Insurance Data*.
+- **Historical academic institution:** City University, London, United Kingdom (printed in the original PDF); Division of Data Science, School of Science and Technology (the source repeats 'and' in the school's name; typo normalised here).
+- **Original academic supervisor:** Nikos Komninos, thanked in the acknowledgement. This is **not** evidence of current co-authorship or affiliation.
+- **Current affiliation:** **Not established by the 2023 dissertation; author must confirm.** The institution's modern name is City St George's, University of London, following its 2024 merger; do not represent this as a current personal appointment.
+- **Thesis repository status, funding, competing interests, additional authors and contributions to the new paper:** Not established by the dissertation; remain pending.
+
+
+- [ ] **(you)** Confirm **Ghobikan Aravindan** as the intended author name and confirm current affiliation, any additional authors, author order and their consent. The PDF build source now uses the dissertation-verified name; current affiliation is not inferred.
 - [ ] **(you)** Author contributions.
 - [ ] **(you)** Funding (or "none").
 - [ ] **(you)** Competing interests (or "none").
 - [ ] **(you)** Read the "Relationship to earlier work" paragraph and
       `RESEARCH_CONTINUITY.md`. Confirm they describe your 2023 dissertation
       fairly and do not overstate its link to the new selection methodology.
-- [ ] **(you)** Confirm the dissertation citation [8]:
-  - the institution name ("City University, London" as printed, or "City,
-    University of London");
-  - whether it is in a repository. If so, cite its URL instead of
-    "unpublished".
-  - how your venue treats the dissertation as prior dissemination.
+- [ ] **(you)** Confirm the dissertation citation [8]: the title-page institution is recorded as City University, London, with the original academic unit; confirm whether the dissertation has a permanent repository URL and whether the target venue treats it as prior dissemination. Its deposit status has **not** been established; the manuscript does not label it "unpublished".
 - [ ] **(you)** Decide whether to link the GitHub repository. It identifies
       you, which is fine for arXiv but not for double-blind review.
 
 ## 4. AI-assistance disclosure
 
-- [ ] **(you)** Reword the Declarations' AI statement to your venue's
-      required form. The draft states that design, code, analysis and
-      drafting used substantial assistance from an AI system (Claude Code).
+- [ ] **(you)** Confirm the concise AI-use statement in the manuscript complies with the selected venue's policy. It identifies assistance with experimental design, implementation, analysis and manuscript preparation without unnecessary promotional emphasis. Do not represent this as proofreading-only assistance.
 - [ ] **(you)** Confirm you have read, understood and can defend every
       section. You take responsibility for it. No AI is listed as an author.
 - [ ] **(you)** Disclose that the internal review (`REVIEWER_REPORT.md`) and
@@ -107,8 +109,8 @@ is listed.
       as a computational rerun, as the paper does.
 - [ ] **(you)** Judge novelty and reader interest. The literature search
       found no study with the same endpoint, which is not proof of absence.
-- [ ] Confirm the Jiang et al. venue (reference 18) and any reference you
-      add.
+- [x] Jiang et al. (reference 18) venue checked: *2025 IEEE Symposium on Security and Privacy*, pp. 3931–3949 (DBLP conference record and symposium programme). The manuscript citation was updated.
+- [ ] Check the accuracy of any new references before posting.
 - [ ] Before posting, rebuild in this order:
   1. `python paper/figures/make_manuscript_figures.py`
   2. `python research/configuration_selection/build_review_pdf.py`
