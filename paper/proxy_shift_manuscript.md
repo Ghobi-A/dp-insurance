@@ -1,8 +1,7 @@
 # Configuration and Uncertainty Sensitivity of DP-SGD Utility Recommendations Under Geographic Shift: A Reproducible ACS Decision Audit
 
 **Preprint draft, revised 30 November 2026. Not peer reviewed and not submitted.**
-Author: **Ghobikan Aravindan**. Current affiliation, funding and other declarations
-are to be confirmed by the author (see Declarations).
+Author: **Ghobikan Aravindan** — Independent Researcher, London, United Kingdom.
 
 ## Abstract
 
@@ -567,8 +566,22 @@ or rerun the study.
 
 ## Declarations
 
-**Author:** Ghobikan Aravindan (name verified against the 2023 dissertation;
-current affiliation and any co-authors require confirmation).
+**Author and affiliation:** Ghobikan Aravindan, Independent Researcher, London,
+United Kingdom.
+
+**Author contributions:** Ghobikan Aravindan initiated the continuation of
+the earlier research, directed the project and takes responsibility for the
+final work. AI assistance is described below.
+
+**Funding:** No external funding was received.
+
+**Competing interests:** The author declares no competing interests.
+
+**Code availability:** https://github.com/Ghobi-A/dp-insurance
+
+**Data availability:** The study uses publicly available 2017 and 2018 US
+Census American Community Survey PUMS data [27,28]. Download and preparation
+instructions are provided in the repository.
 
 **Prior work:** The author's 2023 MSc dissertation [8] is cited as research
 background. Its repository/deposit status has not been established.
@@ -577,9 +590,8 @@ background. Its repository/deposit status has not been established.
 design, implementation, analysis and manuscript preparation. The author
 is responsible for the final work.
 
-**To be completed before public submission:** current affiliations, author
-contributions, funding, competing interests, the dissertation's deposit status,
-and compliance with the chosen venue's disclosure policy.
+**Acknowledgements:** The author thanks Nikos Komninos for supervising the
+2023 MSc dissertation that motivated this line of research.
 
 ## References
 
