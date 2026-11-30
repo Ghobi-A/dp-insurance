@@ -72,20 +72,22 @@ is listed.
 - **Dissertation title:** *Balancing Privacy To Utility: A Survey of Differential Privacy and Noise Mechanisms in Health Insurance Data*.
 - **Historical academic institution:** City University, London, United Kingdom (printed in the original PDF); Division of Data Science, School of Science and Technology (the source repeats 'and' in the school's name; typo normalised here).
 - **Original academic supervisor:** Nikos Komninos, thanked in the acknowledgement. This is **not** evidence of current co-authorship or affiliation.
-- **Current affiliation:** **Not established by the 2023 dissertation; author must confirm.** The institution's modern name is City St George's, University of London, following its 2024 merger; do not represent this as a current personal appointment.
+- **Current affiliation:** Independent Researcher, London, United Kingdom (confirmed by the author in the subsequent manuscript-finalisation request). The institution's modern name is City St George's, University of London, following its 2024 merger; do not represent this as a current personal appointment.
 - **Thesis repository status, funding, competing interests, additional authors and contributions to the new paper:** Not established by the dissertation; remain pending.
 
 
 - [ ] **(you)** Confirm **Ghobikan Aravindan** as the intended author name and confirm current affiliation, any additional authors, author order and their consent. The PDF build source now uses the dissertation-verified name; current affiliation is not inferred.
 - [ ] **(you)** Author contributions.
-- [ ] **(you)** Funding (or "none").
-- [ ] **(you)** Competing interests (or "none").
+- [x] Funding: no external funding (author confirmed).
+- [x] Competing interests: none (author confirmed).
 - [ ] **(you)** Read the "Relationship to earlier work" paragraph and
       `RESEARCH_CONTINUITY.md`. Confirm they describe your 2023 dissertation
       fairly and do not overstate its link to the new selection methodology.
 - [ ] **(you)** Confirm the dissertation citation [8]: the title-page institution is recorded as City University, London, with the original academic unit; confirm whether the dissertation has a permanent repository URL and whether the target venue treats it as prior dissemination. Its deposit status has **not** been established; the manuscript does not label it "unpublished".
 - [ ] **(you)** Decide whether to link the GitHub repository. It identifies
       you, which is fine for arXiv but not for double-blind review.
+
+The manuscript now includes the confirmed independent affiliation, funding and competing-interest declarations, public code and data availability, a provisional factual author-contribution statement and acknowledgement of the original supervisor. Correspondence email and dissertation deposit status remain unspecified; personal scientific sign-off remains outstanding.
 
 ## 4. AI-assistance disclosure
 
