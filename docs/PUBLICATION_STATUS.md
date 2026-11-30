@@ -1,5 +1,14 @@
 # Publication correctness status — updated 2026-10-20
 
+**ACS decision-audit preprint review (2026-11-30):** the manuscript was revised
+for a public preprint. See the [reviewer report](../paper/submission/REVIEWER_REPORT.md),
+[claim register](../paper/submission/CLAIM_EVIDENCE.md),
+[reproduction record](../paper/submission/REPRODUCTION.md) and
+[author checklist](../paper/submission/AUTHOR_CHECKLIST.md). Local commit hashes
+cited in the stage findings (`1feb9fe`, `a26e831`, `e586e54`, `46e0454`) are not in
+the public history; the public protocol commits are `e2078e0` (confirmation, published with
+its results), `3871f7c` (replication) and `9fe7889` (supplement).
+
 **Prospective LiRA validation (2026-11-16):** a new, separately frozen study
 ([protocol](LIRA_VALIDATION_PROTOCOL.md), [findings](LIRA_VALIDATION_FINDINGS.md))
 ran 576 models. Its primary endpoint was not met: the literature-faithful

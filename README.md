@@ -13,8 +13,11 @@ privacy audits, membership-inference attacks and group-fairness analysis —
 all reproduced by CI.
 
 **Publication status:** the historical PDF is archived in `paper/archive/`
-and superseded. The current review manuscript is
-[`paper/submission/review_manuscript.tex`](paper/submission/review_manuscript.tex). See
+and superseded. The current preprint draft (not peer reviewed, not submitted) is
+[`paper/submission/review_manuscript.pdf`](paper/submission/review_manuscript.pdf), built from
+[`paper/proxy_shift_manuscript.md`](paper/proxy_shift_manuscript.md); its
+[reviewer report](paper/submission/REVIEWER_REPORT.md) and
+[claim-to-evidence register](paper/submission/CLAIM_EVIDENCE.md) accompany it. See
 [`docs/PUBLICATION_STATUS.md`](docs/PUBLICATION_STATUS.md) for the corrected
 privacy boundary, completed ladder result, and remaining research requirements.
 

@@ -3,7 +3,7 @@
 **Source.** G. Aravindan (2023), *Balancing Privacy To Utility: A Survey of
 Differential Privacy and Noise Mechanisms in Health Insurance Data*, MSc
 dissertation in Data Science, School of Science and Technology, City
-University, London (99 pages). It is cited as manuscript reference [30], as
+University, London (99 pages). It is cited as manuscript reference [8], as
 an unpublished dissertation.
 
 **Rule applied.** Material from the dissertation enters the manuscript only
@@ -42,8 +42,8 @@ dissertation".
 | Privacy–utility trade-off motivation (Ch. 1; §6.9) | **Incorporated, condensed** | One sentence in the continuity paragraph. The Introduction's own motivation (choosing ε by a utility target) is specific to this paper. |
 | Original objectives (§6.8.0.1) and technical constraints (§6.8.0.2) | **Incorporated** | Continuity paragraph: DP-SGD and Rényi DP planned but not completed; RDP parameter tuning named as future work. Paraphrased, not quoted. |
 | Limitations of the perturbation experiments (§6.8.0.2) | **Incorporated as motivation** | Continuity paragraph: no formal privacy accounting; membership-inference experiments withdrawn. Used to distinguish the earlier exploratory work from the accounted methodology here. |
-| Blanco-Justicia et al. (2022/2023), cited in §2.1, p. 9 (PDF 21) | **Incorporated, re-verified** | Related work, reference [29]. Checked against the full text (arXiv 2206.04621v2; ACM Computing Surveys 55(8), DOI 10.1145/3547139). The paper argues DP-ML practice is "utility-first" (Sections 1, 5 and 6). Relevant because the audited rule is a utility-first budget choice. The paper does not discuss distribution shift or uncertainty in utility estimates, and the manuscript does not attribute that to it. |
-| Dwork et al. (TCC 2006) and Dwork et al. (EUROCRYPT 2006), refs [16], [17] | **Incorporated, re-verified** | References [31], [32] for the definitions of ε-DP and (ε, δ)-DP, which the manuscript previously left uncited. Verified as LNCS 3876, pp. 265–284 and LNCS 4004, pp. 486–503. |
+| Blanco-Justicia et al. (2022/2023), cited in §2.1, p. 9 (PDF 21) | **Incorporated, re-verified** | Related work, manuscript reference [19]. Checked against the full text (arXiv 2206.04621v2; ACM Computing Surveys 55(8), DOI 10.1145/3547139). The paper argues DP-ML practice is "utility-first" (Sections 1, 5 and 6). Relevant because the audited rule is a utility-first budget choice. The paper does not discuss distribution shift or uncertainty in utility estimates, and the manuscript does not attribute that to it. |
+| Dwork et al. (TCC 2006) and Dwork et al. (EUROCRYPT 2006), dissertation refs [16], [17] | **Incorporated, re-verified** | Manuscript references [1], [2] for the definitions of ε-DP and (ε, δ)-DP, which the manuscript previously left uncited. Verified as LNCS 3876, pp. 265–284 and LNCS 4004, pp. 486–503. |
 | Mathematical foundations of DP (Ch. 3–4) | **Excluded** | The manuscript needs no tutorial and cites primary sources instead. Several dissertation definitions are not reusable (next rows). |
 | Interpretation of δ as "Probability of Data Leakage" / "probability of a privacy breach" (PDF 26–27) | **Excluded: incorrect** | δ bounds the failure of the ε-guarantee in a distributional sense; it is not the probability that a breach occurs. |
 | "Exponential noise" presented as a component of the exponential mechanism (§4.0.2, PDF 31–32) | **Excluded: incorrect** | Adding exponential-distribution noise is not the exponential mechanism. |
@@ -52,7 +52,7 @@ dissertation".
 | Membership-inference accuracy results (§6.8.0.2) | **Excluded** | Withdrawn in the dissertation itself. Attack accuracy alone does not establish a privacy guarantee. |
 | Healthcare privacy case studies (§2.1.1, data breaches) | **Excluded** | Motivates privacy generally, not this utility-decision audit on ACS income data. |
 | Other surveys cited in §2.1 (Dyda et al.; Nettleton et al.; healthcare/federated surveys) | **Excluded** | Not about DP-SGD configuration or budget selection. Nettleton et al. concerns noisy labels/attributes, not DP. |
-| Dwork & Roth (2014), ref [13] | **Excluded** | Not needed alongside the primary definitions. The dissertation entry also names the wrong venue ("Theoretical Computer Science"; the correct venue is *Foundations and Trends in Theoretical Computer Science* 9(3–4)). |
+| Dwork & Roth (2014), dissertation ref [13] | **Excluded** | Not needed alongside the primary definitions. The dissertation entry also names the wrong venue ("Theoretical Computer Science"; the correct venue is *Foundations and Trends in Theoretical Computer Science* 9(3–4)). |
 | SVM, decision-tree and neural-network theory (Ch. 5) | **Excluded** | Not used by this paper. |
 | Noise distribution plots and result figures | **Excluded** | Not evidence for this paper. |
 | Ethics discussion of the insurance data (§6.7) | **Excluded** | The insurance data are not used in this paper. |

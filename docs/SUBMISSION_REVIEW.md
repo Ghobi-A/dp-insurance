@@ -1,5 +1,13 @@
 # Submission assessment — 1 October 2026
 
+> **Update, 30 November 2026.** Superseded for the current draft by
+> [`paper/submission/REVIEWER_REPORT.md`](../paper/submission/REVIEWER_REPORT.md),
+> the generated [claim-to-evidence register](../paper/submission/CLAIM_EVIDENCE.md)
+> and the [author checklist](../paper/submission/AUTHOR_CHECKLIST.md). The register
+> below is kept as the 1 October record; its baseline row should now also be read
+> with the conditions in the reviewer report (point-estimate baseline 10/20 and
+> 17/20; fixed norm 5 already 19–20/20 in the supplement).
+
 ## Recommended scope and venue assessment
 
 Treat this as a reproducible tabular **decision audit / replication study**.
