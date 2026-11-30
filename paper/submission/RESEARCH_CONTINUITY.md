@@ -4,7 +4,7 @@
 Differential Privacy and Noise Mechanisms in Health Insurance Data*, MSc
 dissertation in Data Science, School of Science and Technology, City
 University, London (99 pages). It is cited as manuscript reference [8], as
-an unpublished dissertation.
+an MSc dissertation with repository/deposit status not yet established.
 
 **Rule applied.** Material from the dissertation enters the manuscript only
 where it serves a scientific purpose: research provenance, or a primary
@@ -59,16 +59,22 @@ dissertation".
 
 ## Points for the author to confirm
 
-1. **Institution name.** The title page reads "School of Science and
-   Technology, Division of Data Science, City University, London", and the
-   school name is printed with a duplicated "and". The university's official
-   name is "City, University of London"; confirm the form you want cited.
+1. **Institution name.** The original 2023 title pages name Ghobikan Aravindan,
+   the Division of Data Science, and City University, London. The school name
+   contains a duplicated "and"; the bibliographic entry normalises that typo.
+   The institution is now City St George's, University of London (2024 merger),
+   but the thesis citation retains its historical institution. Any current
+   affiliation needs separate author confirmation.
 2. **Deposit status.** Confirm whether the dissertation is in a university
-   repository. If it is, cite it with its repository URL instead of
-   "unpublished", and check how your target venue treats it as prior
+   repository. If it is, cite its repository URL; the current manuscript does
+   not assert that it was unpublished. Check how the target venue treats prior
    dissemination.
 3. **Your own reading.** Confirm that the continuity paragraph describes your
    2023 work fairly. It describes your work, so you are the authority on it.
-4. **Date of Blanco-Justicia et al.** The dissertation cites it as 2022 (the
+4. **Original supervisor and author.** The 2023 dissertation's signed
+   declaration names Ghobikan Aravindan, and its acknowledgement thanks
+   Nikos Komninos for supervision. The supervisor is not automatically a
+   co-author of the present study.
+5. **Date of Blanco-Justicia et al.** The dissertation cites it as 2022 (the
    online date). The ACM issue is dated 2023, so the manuscript gives "2023;
    online 2022".
