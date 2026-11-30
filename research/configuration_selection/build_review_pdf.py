@@ -39,7 +39,7 @@ def main():
                                    + abstract_tex + r'\end{abstract}}' + '\n')
         subprocess.run(['pandoc', str(md), '--standalone', '-t', 'latex',
                         '-V', 'documentclass=article', '-V', 'fontsize=10pt',
-                        '-V', f'title={title}', '-V', 'author=[Author names and affiliations to be confirmed]',
+                        '-V', f'title={title}', '-V', 'author=Ghobikan Aravindan',
                         '--include-in-header', str(out/'header.tex'),
                         '--include-in-header', str(abstract_header),
                         '-o', str(build/'review_manuscript.tex')], check=True)
