@@ -17,7 +17,8 @@ and superseded. The current preprint draft (not peer reviewed, not submitted) is
 [`paper/submission/review_manuscript.pdf`](paper/submission/review_manuscript.pdf), built from
 [`paper/proxy_shift_manuscript.md`](paper/proxy_shift_manuscript.md); its
 [reviewer report](paper/submission/REVIEWER_REPORT.md) and
-[claim-to-evidence register](paper/submission/CLAIM_EVIDENCE.md) accompany it. See
+[claim-to-evidence register](paper/submission/CLAIM_EVIDENCE.md) accompany it. The preprint
+studies ACS census income data, not insurance data, and draws no insurance conclusion. See
 [`docs/PUBLICATION_STATUS.md`](docs/PUBLICATION_STATUS.md) for the corrected
 privacy boundary, completed ladder result, and remaining research requirements.
 

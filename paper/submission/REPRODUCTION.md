@@ -67,6 +67,20 @@ including the selected candidate, abstention, failure and success.
 
 ## Not reproduced
 
+* **Issue #56's exact rerun conditions.** That gate asks for "the historical
+  launch sources and recorded runtime versions". This rerun differs on both:
+  * the 2017 replication runs (hashed and digits) used `src/dp/proxy_shift.py`
+    as later modified in `9fe7889`. That commit only added the AUTO-S branch;
+    the standard-clipping path is unchanged (`git diff 3871f7c 9fe7889 --
+    src/dp/proxy_shift.py`). The supplement runs used their exact launch
+    sources.
+  * the runtime was torch 2.15.0 (PyPI) and Python 3.11, not the pinned
+    2.14.1+cpu and Python 3.12.
+
+  Whether this satisfies the gate is the author's decision. The literal
+  alternative is to rerun from a checkout of `3871f7c` under the pinned
+  runtime (about 1–2 CPU hours on 4 cores).
+
 * The original CPU-index torch build (`2.14.1+cpu`) and Python 3.12. The
   rerun used a different environment, so agreement here is cross-environment
   evidence, not a bitwise guarantee.

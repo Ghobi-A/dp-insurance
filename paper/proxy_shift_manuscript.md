@@ -77,7 +77,9 @@ optimizer or inference method:
 
 Most ingredients are established, as Section 2 explains. A reader should take
 away measured decision consequences on one public tabular task, with all
-artefacts released for checking, rather than a general rule.
+artefacts released for checking, rather than a general rule. The study uses
+census income data, not insurance data, and draws no conclusion about
+insurance pricing, underwriting or claims.
 
 **Relationship to earlier work.** This study continues the author's MSc
 dissertation on privacy–utility trade-offs in health insurance data [8].
@@ -193,7 +195,11 @@ adds a 32-unit MLP (100 epochs, learning rate 0.05) and logistic regression
 batch of 3,000/12 = 250 (sampling rate 1/12). The noise multiplier is solved
 for each requested ε at the run's step count. Achieved ε lies between 1.9910
 and 1.9948 for requested ε = 2, and between 7.9957 and 7.9982 for requested
-ε = 8.
+ε = 8. These values use the RDP-to-(ε, δ) conversion of Balle et al. [27], as
+implemented in Opacus. The classic conversion [4] would report about 2.34 and
+8.8 for the same mechanisms, so reported ε depends on the conversion. We use
+δ = 10⁻⁵, below $1/n \approx 3.3 \times 10^{-4}$ for the 3,000-row training
+cohort.
 
 Let R be the common reference model (Section 4.3), and let ord, C and D be
 the ordinary, clipping-only and DP models of one recipe and seed. The AUC gap
@@ -208,7 +214,7 @@ measures a configuration effect, not an isolated clipping effect.
 ### 4.2 Data and environments
 
 **ACSIncome.** We use the official ACS one-year person files for 2018
-(pilot) and 2017 (replication) [27,28], with ACSIncome eligibility (age > 16,
+(pilot) and 2017 (replication) [28,29], with ACSIncome eligibility (age > 16,
 income > 100, hours > 0, weight ≥ 1) and target income > $50,000 [21].
 Classification is unweighted; it is not survey-weighted population
 inference. Numeric features use fixed public bounds and categories use fixed
@@ -251,9 +257,9 @@ independent trials.
 
 ### 4.4 Uncertainty for validation AUC
 
-AUC and paired AUC differences use DeLong placement values [29]. Influences
+AUC and paired AUC differences use DeLong placement values [30]. Influences
 are summed within households, and a cluster sandwich variance is formed
-[30]. One-sided t bounds with (clusters − 1) degrees of freedom are
+[31]. One-sided t bounds with (clusters − 1) degrees of freedom are
 Bonferroni-adjusted over a family that is **common to every policy**:
 2 endpoints × 12 candidates × 5 validation environments × 3 possible
 references = 360. The family covers all environments and references even for
@@ -263,7 +269,7 @@ than they would be under their own family. At least 20 records per class and
 asymptotic, model-conditional bounds for the sampled validation cohorts.
 They are not finite-sample or unseen-state guarantees.
 
-A conservative sensitivity uses the bounded-differences inequality [31],
+A conservative sensitivity uses the bounded-differences inequality [32],
 conditioning on labels and household membership. With P positives, N
 negatives and household counts $p_h, n_h$, replacing household h's scores
 moves AUC by at most $c_h = p_h/P + n_h/N - p_h n_h/(PN)$. With
@@ -303,7 +309,7 @@ minus bounded fixed-recipe (norm 1) source-only successful yield, at margin
 0. Other contrasts are descriptive. The frozen paired t summary degenerates
 when all paired differences are equal. A supplementary conservative interval
 is therefore reported: the Bonferroni-combined difference of Clopper–Pearson
-[32] intervals for the two discordance probabilities. It was added during
+[33] intervals for the two discordance probabilities. It was added during
 execution, before the decisions were inspected, and is labelled as
 supplementary.
 
@@ -475,6 +481,13 @@ valid draw, with exact lower 95% limits of about 0.982. Its gap radii are about
 8 to 12 times wider, and on ACS it abstained in every case (Table 3).
 Neither rule gives useful, calibrated certification here.
 
+The ACS validation cohorts are far from the failing regime. Positive rates
+are about 0.34–0.41 in the validation states, and each 2,000-row cohort spans
+1,097–1,243 household clusters. That is closest to the scenarios with
+prevalence 0.30 and 0.50 and 250 households, where coverage was 0.955 and
+0.970. A large coverage failure on ACS is therefore less likely, but the
+Gaussian simulation does not validate the ACS survey design.
+
 ![Simultaneous coverage in the fresh calibration. Error bars are exact binomial 95% intervals for Monte Carlo coverage, not ACS intervals.](figures/calibration_followup.pdf)
 
 ## 6. Discussion
@@ -580,7 +593,7 @@ final work. AI assistance is described below.
 **Code availability:** https://github.com/Ghobi-A/dp-insurance
 
 **Data availability:** The study uses publicly available 2017 and 2018 US
-Census American Community Survey PUMS data [27,28]. Download and preparation
+Census American Community Survey PUMS data [28,29]. Download and preparation
 instructions are provided in the repository.
 
 **Prior work:** The author's 2023 MSc dissertation [8] is cited as research
@@ -645,8 +658,8 @@ is responsible for the final work.
     https://arxiv.org/abs/2206.07234
 18. Jiang, B., Zhang, W., Lu, D., Du, J., Sharma, S., Yan, Q. (2025). *Meeting
     Utility Constraints in Differential Privacy: A Privacy-Boosting Approach*.
-    IEEE Symposium on Security and Privacy, 3931–3949.
-    https://arxiv.org/abs/2412.10612
+    IEEE Symposium on Security and Privacy (venue as stated on the arXiv
+    record). https://arxiv.org/abs/2412.10612
 19. Blanco-Justicia, A., Sánchez, D., Domingo-Ferrer, J., Muralidhar, K.
     (2023; online 2022). *A Critical Review on the Use (and Misuse) of
     Differential Privacy in Machine Learning*. ACM Computing Surveys 55(8).
@@ -670,16 +683,19 @@ is responsible for the final work.
 26. Hu, Y., Wu, F., Xian, R., Liu, Y., Zakynthinou, L., Kamath, P., Zhang, C.,
     Forsyth, D. (2025). *Empirical Privacy Variance*. ICML, PMLR 267,
     24761–24804. https://arxiv.org/abs/2503.12314
-27. U.S. Census Bureau. *American Community Survey 2017 1-Year PUMS person
+27. Balle, B., Barthe, G., Gaboardi, M., Hsu, J., Sato, T. (2020). *Hypothesis
+    Testing Interpretations and Renyi Differential Privacy*. AISTATS, PMLR 108,
+    2496–2506. https://arxiv.org/abs/1905.09982
+28. U.S. Census Bureau. *American Community Survey 2017 1-Year PUMS person
     files*. https://www2.census.gov/programs-surveys/acs/data/pums/2017/1-Year/
-28. U.S. Census Bureau. *American Community Survey 2018 1-Year PUMS person
+29. U.S. Census Bureau. *American Community Survey 2018 1-Year PUMS person
     files*. https://www2.census.gov/programs-surveys/acs/data/pums/2018/1-Year/
-29. DeLong, E. R., DeLong, D. M., Clarke-Pearson, D. L. (1988). *Comparing the
+30. DeLong, E. R., DeLong, D. M., Clarke-Pearson, D. L. (1988). *Comparing the
     Areas under Two or More Correlated Receiver Operating Characteristic
     Curves: A Nonparametric Approach*. Biometrics 44(3), 837–845.
-30. Obuchowski, N. A. (1997). *Nonparametric Analysis of Clustered ROC Curve
+31. Obuchowski, N. A. (1997). *Nonparametric Analysis of Clustered ROC Curve
     Data*. Biometrics 53(2), 567–578.
-31. McDiarmid, C. (1989). *On the Method of Bounded Differences*. Surveys in
+32. McDiarmid, C. (1989). *On the Method of Bounded Differences*. Surveys in
     Combinatorics, LMS Lecture Note Series 141, 148–188.
-32. Clopper, C. J., Pearson, E. S. (1934). *The Use of Confidence or Fiducial
+33. Clopper, C. J., Pearson, E. S. (1934). *The Use of Confidence or Fiducial
     Limits Illustrated in the Case of the Binomial*. Biometrika 26(4), 404–413.

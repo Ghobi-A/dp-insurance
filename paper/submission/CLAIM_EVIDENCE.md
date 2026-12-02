@@ -56,34 +56,36 @@ Interpretive claims and their boundaries are reviewed in `REVIEWER_REPORT.md`.
 | 47 | 4.1 | Achieved ε, requested 2 | `between 1.9910 and 1.9948 for requested ε = 2` | accounting in acs_*/manifest.json |
 | 48 | 4.1 | Achieved ε, requested 8 | `between 7.9957 and 7.9982 for requested ε = 8` | accounting in acs_*/manifest.json |
 | 49 | 4.1 | Sampling rate and expected batch | `expected batch of 3,000/12 = 250 (sampling rate 1/12)` | accounting sample_rate = 1/12 in every DP fit |
-| 50 | 4.4 | Common Bonferroni family | `3 possible references = 360` | acs_replication/metrics.csv family column |
-| 51 | Abstract | Supplement fits | `A 400-fit supplement` | accounting in clipping_*/manifest.json |
-| 52 | Abstract | Fixed norm 5 under sandwich bounds | `already achieves 19/20 or 20/20 under the asymptotic bounds` | reports/configuration_selection/clipping_*/cases.csv |
-| 53 | Table 3 | hashed: standard_c1_source | `\| Hashed \| Fixed norm 1, source \| 10 / 8 \| 0 / 0 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
-| 54 | Table 3 | hashed: standard_c5_source | `\| Hashed \| Fixed norm 5, source \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
-| 55 | Table 3 | hashed: auto_s_source | `\| Hashed \| AUTO-S, source \| 0 / 0 \| 0 / 0 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
-| 56 | Table 3 | hashed: standard_joint_source | `\| Hashed \| Joint norm, source \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
-| 57 | Table 3 | hashed: combined_shift | `\| Hashed \| Combined (norms + AUTO-S), shift-aware \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
-| 58 | Table 3 | digits: standard_c1_source | `\| Digits \| Fixed norm 1, source \| 20 / 18 \| 0 / 0 \|` | reports/configuration_selection/clipping_digits/cases.csv |
-| 59 | Table 3 | digits: standard_c5_source | `\| Digits \| Fixed norm 5, source \| 20 / 19 \| 20 / 19 \|` | reports/configuration_selection/clipping_digits/cases.csv |
-| 60 | Table 3 | digits: auto_s_source | `\| Digits \| AUTO-S, source \| 10 / 5 \| 0 / 0 \|` | reports/configuration_selection/clipping_digits/cases.csv |
-| 61 | Table 3 | digits: auto_s_shift | `\| Digits \| AUTO-S, shift-aware \| 2 / 2 \| 0 / 0 \|` | reports/configuration_selection/clipping_digits/cases.csv |
-| 62 | Table 3 | digits: combined_source | `\| Digits \| Combined (norms + AUTO-S), source \| 20 / 19 \| 20 / 19 \|` | reports/configuration_selection/clipping_digits/cases.csv |
-| 63 | Table 3 | digits: combined_shift | `\| Digits \| Combined (norms + AUTO-S), shift-aware \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/clipping_digits/cases.csv |
-| 64 | Table 3 | Concentration rule abstains | `The conservative concentration rule selected 0/20 under every policy and representation` | reports/configuration_selection/clipping_*/cases.csv |
-| 65 | 5.4 | Combined shift-aware minus source-only | `was 0 (hashed; conservative interval [−0.1968, 0.1968]) and +0.05 (digits; one case; [−0.1961, 0.2793])` | recomputed from clipping_*/cases.csv; supplementary_contrasts.json |
-| 66 | 5.5 | Earlier simultaneous coverage | `coverage 0.880, 0.945 and 0.980` | reports/configuration_selection/calibration.json |
-| 67 | 5.5 | Earlier Monte Carlo SEs | `(Monte Carlo SE 0.0230, 0.0161, 0.0099)` | reports/configuration_selection/calibration.json |
-| 68 | Table 4 | Prevalence 0.1 | `\| 0.10 / 100 \| 173/199 (0.8693) \| [0.8144, 0.9128] \| 199/199 \| 0.1404 / 1.1472 \|` | reports/configuration_selection/calibration_followup.json |
-| 69 | Table 4 | Prevalence 0.3 | `\| 0.30 / 250 \| 191/200 (0.9550) \| [0.9163, 0.9792] \| 200/200 \| 0.0653 / 0.5901 \|` | reports/configuration_selection/calibration_followup.json |
-| 70 | Table 4 | Prevalence 0.5 | `\| 0.50 / 250 \| 194/200 (0.9700) \| [0.9358, 0.9889] \| 200/200 \| 0.0486 / 0.5704 \|` | reports/configuration_selection/calibration_followup.json |
-| 71 | Abstract | Rare-label sandwich coverage | `173/199 = 0.869` | reports/configuration_selection/calibration_followup.json |
-| 72 | 5.5 | Concentration exact lower limits | `exact lower 95% limits of about 0.982` | calibration_followup.json coverage_ci95 |
-| 73 | 5.5 | Concentration/sandwich radius ratio | `about 8 to 12 times wider` | calibration_followup.json mean_gap_radius |
-| 74 | Table 1 | Synthetic development seeds and fits | `\| 10–14 \| 160 \|` | reports/publication_stage/clipping_development/manifest.json |
-| 75 | Table 1 | ACS pilot seeds and fits | `\| 10–14 \| 40 \|` | reports/publication_stage/acs_external/manifest.json |
-| 76 | Table 1 | Synthetic confirmation seeds and fits | `\| 100–119 \| 120 \|` | reports/publication_stage/confirmation/manifest.json |
-| 77 | Table 1 | ACS replication seeds and fits | `\| 200–219 \| 840 \|` | reports/configuration_selection/*/manifest.json |
-| 78 | Table 1 | AUTO-S supplement seeds and fits | `\| 300–319 \| 400 \|` | reports/configuration_selection/*/manifest.json |
-| 79 | 4.5 | Public commit order | `precede the public result commits for the replication (`3871f7c`) and the supplement (`9fe7889`)` | git merge-base --is-ancestor 3871f7c fd97b5b; 9fe7889 5547134 |
-| 80 | 4.5 | Confirmation protocol published with results | `appears publicly only together with its results (`e2078e0`)` | git log --diff-filter=A reports/publication_stage/confirmation/protocol.json |
+| 50 | 5.5 | Household clusters per ACS validation cohort | `spans 1,097–1,243 household clusters` | acs_replication/metrics.csv clusters column (validation rows) |
+| 51 | 4.4 | Common Bonferroni family | `3 possible references = 360` | acs_replication/metrics.csv family column |
+| 52 | Abstract | Supplement fits | `A 400-fit supplement` | accounting in clipping_*/manifest.json |
+| 53 | Abstract | Fixed norm 5 under sandwich bounds | `already achieves 19/20 or 20/20 under the asymptotic bounds` | reports/configuration_selection/clipping_*/cases.csv |
+| 54 | Table 3 | hashed: standard_c1_source | `\| Hashed \| Fixed norm 1, source \| 10 / 8 \| 0 / 0 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
+| 55 | Table 3 | hashed: standard_c5_source | `\| Hashed \| Fixed norm 5, source \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
+| 56 | Table 3 | hashed: auto_s_source | `\| Hashed \| AUTO-S, source \| 0 / 0 \| 0 / 0 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
+| 57 | Table 3 | hashed: standard_joint_source | `\| Hashed \| Joint norm, source \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
+| 58 | Table 3 | hashed: combined_shift | `\| Hashed \| Combined (norms + AUTO-S), shift-aware \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
+| 59 | Table 3 | digits: standard_c1_source | `\| Digits \| Fixed norm 1, source \| 20 / 18 \| 0 / 0 \|` | reports/configuration_selection/clipping_digits/cases.csv |
+| 60 | Table 3 | digits: standard_c5_source | `\| Digits \| Fixed norm 5, source \| 20 / 19 \| 20 / 19 \|` | reports/configuration_selection/clipping_digits/cases.csv |
+| 61 | Table 3 | digits: auto_s_source | `\| Digits \| AUTO-S, source \| 10 / 5 \| 0 / 0 \|` | reports/configuration_selection/clipping_digits/cases.csv |
+| 62 | Table 3 | digits: auto_s_shift | `\| Digits \| AUTO-S, shift-aware \| 2 / 2 \| 0 / 0 \|` | reports/configuration_selection/clipping_digits/cases.csv |
+| 63 | Table 3 | digits: combined_source | `\| Digits \| Combined (norms + AUTO-S), source \| 20 / 19 \| 20 / 19 \|` | reports/configuration_selection/clipping_digits/cases.csv |
+| 64 | Table 3 | digits: combined_shift | `\| Digits \| Combined (norms + AUTO-S), shift-aware \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/clipping_digits/cases.csv |
+| 65 | Table 3 | Concentration rule abstains | `The conservative concentration rule selected 0/20 under every policy and representation` | reports/configuration_selection/clipping_*/cases.csv |
+| 66 | 5.4 | Combined shift-aware minus source-only | `was 0 (hashed; conservative interval [−0.1968, 0.1968]) and +0.05 (digits; one case; [−0.1961, 0.2793])` | recomputed from clipping_*/cases.csv; supplementary_contrasts.json |
+| 67 | 5.5 | Earlier simultaneous coverage | `coverage 0.880, 0.945 and 0.980` | reports/configuration_selection/calibration.json |
+| 68 | 5.5 | Earlier Monte Carlo SEs | `(Monte Carlo SE 0.0230, 0.0161, 0.0099)` | reports/configuration_selection/calibration.json |
+| 69 | Table 4 | Prevalence 0.1 | `\| 0.10 / 100 \| 173/199 (0.8693) \| [0.8144, 0.9128] \| 199/199 \| 0.1404 / 1.1472 \|` | reports/configuration_selection/calibration_followup.json |
+| 70 | Table 4 | Prevalence 0.3 | `\| 0.30 / 250 \| 191/200 (0.9550) \| [0.9163, 0.9792] \| 200/200 \| 0.0653 / 0.5901 \|` | reports/configuration_selection/calibration_followup.json |
+| 71 | Table 4 | Prevalence 0.5 | `\| 0.50 / 250 \| 194/200 (0.9700) \| [0.9358, 0.9889] \| 200/200 \| 0.0486 / 0.5704 \|` | reports/configuration_selection/calibration_followup.json |
+| 72 | Abstract | Rare-label sandwich coverage | `173/199 = 0.869` | reports/configuration_selection/calibration_followup.json |
+| 73 | 5.5 | Concentration exact lower limits | `exact lower 95% limits of about 0.982` | calibration_followup.json coverage_ci95 |
+| 74 | 5.5 | Concentration/sandwich radius ratio | `about 8 to 12 times wider` | calibration_followup.json mean_gap_radius |
+| 75 | Table 1 | Synthetic development seeds and fits | `\| 10–14 \| 160 \|` | reports/publication_stage/clipping_development/manifest.json |
+| 76 | Table 1 | ACS pilot seeds and fits | `\| 10–14 \| 40 \|` | reports/publication_stage/acs_external/manifest.json |
+| 77 | Table 1 | Synthetic confirmation seeds and fits | `\| 100–119 \| 120 \|` | reports/publication_stage/confirmation/manifest.json |
+| 78 | Table 1 | ACS replication seeds and fits | `\| 200–219 \| 840 \|` | reports/configuration_selection/*/manifest.json |
+| 79 | Table 1 | AUTO-S supplement seeds and fits | `\| 300–319 \| 400 \|` | reports/configuration_selection/*/manifest.json |
+| 80 | 4.5 | Public commit order | `precede the public result commits for the replication (`3871f7c`) and the supplement (`9fe7889`)` | git merge-base --is-ancestor 3871f7c fd97b5b; 9fe7889 5547134 |
+| 81 | 4.5 | Confirmation protocol published with results | `appears publicly only together with its results (`e2078e0`)` | git log --diff-filter=A reports/publication_stage/confirmation/protocol.json |
+| 82 | 4.1 | Classic RDP conversion of the executed mechanisms | `would report about 2.34 and 8.8 for the same mechanisms` | recomputed from accounting (sigma, q, steps) with Opacus compute_rdp and the classic conversion |

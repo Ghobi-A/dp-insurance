@@ -316,6 +316,10 @@ def replication(claims: list[Claim]) -> None:
         Claim("4.1", "Sampling rate and expected batch", "expected batch of 3,000/12 = 250 (sampling rate 1/12)",
               "accounting sample_rate = 1/12 in every DP fit"),
     ]
+    val = m[m.partition == "validation"]
+    claims.append(Claim("5.5", "Household clusters per ACS validation cohort",
+                        f"spans {val.clusters.min():,}–{val.clusters.max():,} household clusters",
+                        "acs_replication/metrics.csv clusters column (validation rows)"))
     family = {int(f) for f in m.family.unique()}
     if family != {360}:
         raise AssertionError("Bonferroni family changed")
@@ -443,6 +447,30 @@ def provenance(claims: list[Claim]) -> list[str]:
     return problems
 
 
+def classic_conversion(claims: list[Claim]) -> list[str]:
+    """Epsilon under the classic RDP conversion, for the executed mechanisms."""
+    try:
+        from opacus.accountants import RDPAccountant
+        from opacus.accountants.analysis.rdp import compute_rdp
+    except ImportError:
+        return ["accounting: opacus unavailable; classic-conversion epsilon not checked"]
+    acc = pd.concat([accounting(CS / s) for s in REPRESENTATIONS.values()])
+    dp = acc[acc.condition == "dpsgd"].drop_duplicates(["noise_multiplier", "sample_rate", "steps"])
+    orders = np.array(RDPAccountant.DEFAULT_ALPHAS, dtype=float)
+    classic = {}
+    for row in dp.itertuples():
+        rdp = np.array(compute_rdp(q=row.sample_rate, noise_multiplier=row.noise_multiplier,
+                                   steps=int(row.steps), orders=orders))
+        value = float(np.nanmin(rdp + np.log(1 / row.delta) / (orders - 1)))
+        classic.setdefault(row.requested_epsilon, []).append(value)
+    low2 = min(classic[2.0])
+    high8 = max(classic[8.0])
+    claims.append(Claim("4.1", "Classic RDP conversion of the executed mechanisms",
+                        f"would report about {low2:.2f} and {high8:.1f} for the same mechanisms",
+                        "recomputed from accounting (sigma, q, steps) with Opacus compute_rdp and the classic conversion"))
+    return []
+
+
 def collect() -> tuple[list[Claim], list[str]]:
     claims: list[Claim] = []
     development_and_confirmation(claims)
@@ -452,6 +480,7 @@ def collect() -> tuple[list[Claim], list[str]]:
     calibration(claims)
     stages(claims)
     problems = provenance(claims)
+    problems += classic_conversion(claims)
     return claims, problems
 
 
@@ -479,7 +508,8 @@ def render(claims: list[Claim]) -> str:
 
 PDF = ROOT / "paper" / "submission" / "review_manuscript.pdf"
 #: Checks that cannot run in this checkout are reported, not failed.
-SKIPPED = ("provenance: git history unavailable", "pdf: pdftotext unavailable")
+SKIPPED = ("provenance: git history unavailable", "pdf: pdftotext unavailable",
+           "accounting: opacus unavailable")
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 
 
