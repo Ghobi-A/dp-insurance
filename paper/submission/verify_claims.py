@@ -345,13 +345,13 @@ def supplement(claims: list[Claim]) -> None:
         for policy, label in items:
             ps, pk = counts(cases[rep], policy, None, rule="point")
             ss, sk = counts(cases[rep], policy, None, rule="sandwich")
-            claims.append(Claim("Table 3", f"{rep}: {policy}", f"| {rep.capitalize()} | {label} | {ps} / {pk} | {ss} / {sk} |",
+            claims.append(Claim("Table 4", f"{rep}: {policy}", f"| {rep.capitalize()} | {label} | {ps} / {pk} | {ss} / {sk} |",
                                 f"reports/configuration_selection/{SUPPLEMENT[rep]}/cases.csv"))
     conc = pd.concat(cases.values())
     conc = conc[(conc.bound_rule == "concentration") & (conc.safety_margin == 0)]
     if int(conc.selected.sum()):
         raise AssertionError("concentration rule no longer abstains everywhere")
-    claims.append(Claim("Table 3", "Concentration rule abstains", "The conservative concentration rule selected 0/20 under every policy and representation",
+    claims.append(Claim("Table 4", "Concentration rule abstains", "The conservative concentration rule selected 0/20 under every policy and representation",
                         "reports/configuration_selection/clipping_*/cases.csv"))
     out = {}
     for rep, c in cases.items():
@@ -378,7 +378,7 @@ def calibration(claims: list[Claim]) -> None:
         sw, cc = s["methods"]["sandwich"], s["methods"]["concentration"]
         n = s["valid_repetitions"]
         lo, hi = sw["coverage_ci95"]
-        claims.append(Claim("Table 4", f"Prevalence {s['class_prevalence']}",
+        claims.append(Claim("Table 5", f"Prevalence {s['class_prevalence']}",
                             f"| {s['class_prevalence']:.2f} / {s['n_households']} | {sw['covered']}/{n} ({sw['simultaneous_coverage']:.4f}) | [{lo:.4f}, {hi:.4f}] | {cc['covered']}/{n} | {sw['mean_gap_radius']:.4f} / {cc['mean_gap_radius']:.4f} |",
                             "reports/configuration_selection/calibration_followup.json"))
         lows.append(cc["coverage_ci95"][0])
@@ -447,6 +447,48 @@ def provenance(claims: list[Claim]) -> list[str]:
     return problems
 
 
+def sensitivity(claims: list[Claim]) -> None:
+    """Post hoc constraint sensitivity, from constraint_sensitivity.json."""
+    path = CS / "constraint_sensitivity.json"
+    data = json.loads(path.read_text())
+    ev = "reports/configuration_selection/constraint_sensitivity.json (research/configuration_selection/constraint_sensitivity.py)"
+    grid = pd.DataFrame(data["grid"])
+    varies = grid.groupby(["representation", "bounds", "tau", "policy"]).successful.nunique()
+    if (varies != 1).any():
+        raise AssertionError("the AUC floor now changes an outcome")
+    g = grid[grid.floor == 0.70].set_index(["representation", "policy", "bounds", "tau"]).successful
+    labels = [("epsilon_source", "Fixed recipe, ε only, source"),
+              ("joint_recipe_source", "Joint recipe, source"),
+              ("joint_recipe_shift", "Joint recipe, shift-aware")]
+    for rep in ("hashed", "digits"):
+        for policy, label in labels:
+            cells = " | ".join(f"{g[(rep, policy, True, t)]} / {g[(rep, policy, False, t)]}"
+                               for t in (0.02, 0.03, 0.05))
+            claims.append(Claim("Table 3", f"{rep}: {policy} by tolerance",
+                                f"| {rep.capitalize()} | {label} | {cells} |", ev))
+    slack = pd.DataFrame(data["external_slack_bounded_margin0"])
+    claims += [
+        Claim("5.3", "Floor slack of bounded joint selections",
+              f"cleared it by at least {slack.floor_slack_min.min():.4f} AUC", ev),
+        Claim("5.3", "Gap slack of bounded joint selections",
+              f"smallest remaining gap slack in joint search was {slack.gap_slack_min.min():.4f}–{slack.gap_slack_min.max():.4f} AUC (median {slack.gap_slack_median.min():.4f}–{slack.gap_slack_median.max():.4f})", ev),
+    ]
+    t = {(r["representation"], r["bounds"]): r for r in data["shift_minus_source_at_tau_0.02"]}
+    hp, dpt, hb = t[("hashed", False)], t[("digits", False)], t[("hashed", True)]
+    if any(r["discordant_losses"] for r in t.values()):
+        raise AssertionError("shift-aware search now does worse in some case")
+    claims += [
+        Claim("5.3", "Selected failures of source-only joint search at tau 0.02",
+              f"Source-only joint search had {hp['source_selected_failures']} (hashed) and {dpt['source_selected_failures']} (digits) selected failures out of 20 under point estimates, and {hb['source_selected_failures']} (hashed) under bounds", ev),
+        Claim("5.3", "Paired shift-aware gains at tau 0.02, point",
+              f"paired gains were +{hp['difference']:.2f} [{num(hp['ci95_lower'], 4)}, {hp['ci95_upper']:.4f}] (hashed) and +{dpt['difference']:.2f} [{num(dpt['ci95_lower'], 4)}, {dpt['ci95_upper']:.4f}] (digits)", ev),
+        Claim("5.3", "Budget chosen by shift-aware search at tau 0.02, point",
+              f"still choosing ε = 2 in {hp['shift_selected_eps2']} and {dpt['shift_selected_eps2']} of 20 cases", ev),
+        Claim("5.3", "Paired shift-aware gain at tau 0.02, bounds (hashed)",
+              f"the hashed gain was +{hb['difference']:.2f} [{num(hb['ci95_lower'], 4)}, {hb['ci95_upper']:.4f}], but there it chose the weaker ε = 8 in {20 - hb['shift_selected_eps2']} of 20 cases", ev),
+    ]
+
+
 def classic_conversion(claims: list[Claim]) -> list[str]:
     """Epsilon under the classic RDP conversion, for the executed mechanisms."""
     try:
@@ -481,6 +523,7 @@ def collect() -> tuple[list[Claim], list[str]]:
     stages(claims)
     problems = provenance(claims)
     problems += classic_conversion(claims)
+    sensitivity(claims)
     return claims, problems
 
 

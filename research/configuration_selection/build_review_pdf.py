@@ -17,7 +17,7 @@ def main():
     replacements = {'10⁻⁵': r'$10^{-5}$', 'Aᵒ': r'$A^o$', 'Aᶜ': r'$A^c$',
                     'Aᵈ': r'$A^d$', 'α': r'$\alpha$', '≤': r'$\leq$ ', '≥': r'$\geq$ ',
                     '–': '-', '—': '-', '−': '-', 'ε': r'$\varepsilon$',
-                    'δ': r'$\delta$', '≈': r'$\approx$', '’': "'", '“': '"', '”': '"'}
+                    'δ': r'$\delta$', 'τ': r'$\tau$', '∈': r'$\in$', '≈': r'$\approx$', '’': "'", '“': '"', '”': '"'}
     abstract, remainder = abstract.strip(), '## 1.' + remainder
     for a, b in replacements.items():
         abstract, remainder, title = abstract.replace(a,b), remainder.replace(a,b), title.replace(a,b)

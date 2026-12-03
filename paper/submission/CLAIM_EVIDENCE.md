@@ -60,24 +60,24 @@ Interpretive claims and their boundaries are reviewed in `REVIEWER_REPORT.md`.
 | 51 | 4.4 | Common Bonferroni family | `3 possible references = 360` | acs_replication/metrics.csv family column |
 | 52 | Abstract | Supplement fits | `A 400-fit supplement` | accounting in clipping_*/manifest.json |
 | 53 | Abstract | Fixed norm 5 under sandwich bounds | `already achieves 19/20 or 20/20 under the asymptotic bounds` | reports/configuration_selection/clipping_*/cases.csv |
-| 54 | Table 3 | hashed: standard_c1_source | `\| Hashed \| Fixed norm 1, source \| 10 / 8 \| 0 / 0 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
-| 55 | Table 3 | hashed: standard_c5_source | `\| Hashed \| Fixed norm 5, source \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
-| 56 | Table 3 | hashed: auto_s_source | `\| Hashed \| AUTO-S, source \| 0 / 0 \| 0 / 0 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
-| 57 | Table 3 | hashed: standard_joint_source | `\| Hashed \| Joint norm, source \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
-| 58 | Table 3 | hashed: combined_shift | `\| Hashed \| Combined (norms + AUTO-S), shift-aware \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
-| 59 | Table 3 | digits: standard_c1_source | `\| Digits \| Fixed norm 1, source \| 20 / 18 \| 0 / 0 \|` | reports/configuration_selection/clipping_digits/cases.csv |
-| 60 | Table 3 | digits: standard_c5_source | `\| Digits \| Fixed norm 5, source \| 20 / 19 \| 20 / 19 \|` | reports/configuration_selection/clipping_digits/cases.csv |
-| 61 | Table 3 | digits: auto_s_source | `\| Digits \| AUTO-S, source \| 10 / 5 \| 0 / 0 \|` | reports/configuration_selection/clipping_digits/cases.csv |
-| 62 | Table 3 | digits: auto_s_shift | `\| Digits \| AUTO-S, shift-aware \| 2 / 2 \| 0 / 0 \|` | reports/configuration_selection/clipping_digits/cases.csv |
-| 63 | Table 3 | digits: combined_source | `\| Digits \| Combined (norms + AUTO-S), source \| 20 / 19 \| 20 / 19 \|` | reports/configuration_selection/clipping_digits/cases.csv |
-| 64 | Table 3 | digits: combined_shift | `\| Digits \| Combined (norms + AUTO-S), shift-aware \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/clipping_digits/cases.csv |
-| 65 | Table 3 | Concentration rule abstains | `The conservative concentration rule selected 0/20 under every policy and representation` | reports/configuration_selection/clipping_*/cases.csv |
+| 54 | Table 4 | hashed: standard_c1_source | `\| Hashed \| Fixed norm 1, source \| 10 / 8 \| 0 / 0 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
+| 55 | Table 4 | hashed: standard_c5_source | `\| Hashed \| Fixed norm 5, source \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
+| 56 | Table 4 | hashed: auto_s_source | `\| Hashed \| AUTO-S, source \| 0 / 0 \| 0 / 0 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
+| 57 | Table 4 | hashed: standard_joint_source | `\| Hashed \| Joint norm, source \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
+| 58 | Table 4 | hashed: combined_shift | `\| Hashed \| Combined (norms + AUTO-S), shift-aware \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/clipping_hashed/cases.csv |
+| 59 | Table 4 | digits: standard_c1_source | `\| Digits \| Fixed norm 1, source \| 20 / 18 \| 0 / 0 \|` | reports/configuration_selection/clipping_digits/cases.csv |
+| 60 | Table 4 | digits: standard_c5_source | `\| Digits \| Fixed norm 5, source \| 20 / 19 \| 20 / 19 \|` | reports/configuration_selection/clipping_digits/cases.csv |
+| 61 | Table 4 | digits: auto_s_source | `\| Digits \| AUTO-S, source \| 10 / 5 \| 0 / 0 \|` | reports/configuration_selection/clipping_digits/cases.csv |
+| 62 | Table 4 | digits: auto_s_shift | `\| Digits \| AUTO-S, shift-aware \| 2 / 2 \| 0 / 0 \|` | reports/configuration_selection/clipping_digits/cases.csv |
+| 63 | Table 4 | digits: combined_source | `\| Digits \| Combined (norms + AUTO-S), source \| 20 / 19 \| 20 / 19 \|` | reports/configuration_selection/clipping_digits/cases.csv |
+| 64 | Table 4 | digits: combined_shift | `\| Digits \| Combined (norms + AUTO-S), shift-aware \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/clipping_digits/cases.csv |
+| 65 | Table 4 | Concentration rule abstains | `The conservative concentration rule selected 0/20 under every policy and representation` | reports/configuration_selection/clipping_*/cases.csv |
 | 66 | 5.4 | Combined shift-aware minus source-only | `was 0 (hashed; conservative interval [−0.1968, 0.1968]) and +0.05 (digits; one case; [−0.1961, 0.2793])` | recomputed from clipping_*/cases.csv; supplementary_contrasts.json |
 | 67 | 5.5 | Earlier simultaneous coverage | `coverage 0.880, 0.945 and 0.980` | reports/configuration_selection/calibration.json |
 | 68 | 5.5 | Earlier Monte Carlo SEs | `(Monte Carlo SE 0.0230, 0.0161, 0.0099)` | reports/configuration_selection/calibration.json |
-| 69 | Table 4 | Prevalence 0.1 | `\| 0.10 / 100 \| 173/199 (0.8693) \| [0.8144, 0.9128] \| 199/199 \| 0.1404 / 1.1472 \|` | reports/configuration_selection/calibration_followup.json |
-| 70 | Table 4 | Prevalence 0.3 | `\| 0.30 / 250 \| 191/200 (0.9550) \| [0.9163, 0.9792] \| 200/200 \| 0.0653 / 0.5901 \|` | reports/configuration_selection/calibration_followup.json |
-| 71 | Table 4 | Prevalence 0.5 | `\| 0.50 / 250 \| 194/200 (0.9700) \| [0.9358, 0.9889] \| 200/200 \| 0.0486 / 0.5704 \|` | reports/configuration_selection/calibration_followup.json |
+| 69 | Table 5 | Prevalence 0.1 | `\| 0.10 / 100 \| 173/199 (0.8693) \| [0.8144, 0.9128] \| 199/199 \| 0.1404 / 1.1472 \|` | reports/configuration_selection/calibration_followup.json |
+| 70 | Table 5 | Prevalence 0.3 | `\| 0.30 / 250 \| 191/200 (0.9550) \| [0.9163, 0.9792] \| 200/200 \| 0.0653 / 0.5901 \|` | reports/configuration_selection/calibration_followup.json |
+| 71 | Table 5 | Prevalence 0.5 | `\| 0.50 / 250 \| 194/200 (0.9700) \| [0.9358, 0.9889] \| 200/200 \| 0.0486 / 0.5704 \|` | reports/configuration_selection/calibration_followup.json |
 | 72 | Abstract | Rare-label sandwich coverage | `173/199 = 0.869` | reports/configuration_selection/calibration_followup.json |
 | 73 | 5.5 | Concentration exact lower limits | `exact lower 95% limits of about 0.982` | calibration_followup.json coverage_ci95 |
 | 74 | 5.5 | Concentration/sandwich radius ratio | `about 8 to 12 times wider` | calibration_followup.json mean_gap_radius |
@@ -89,3 +89,15 @@ Interpretive claims and their boundaries are reviewed in `REVIEWER_REPORT.md`.
 | 80 | 4.5 | Public commit order | `precede the public result commits for the replication (`3871f7c`) and the supplement (`9fe7889`)` | git merge-base --is-ancestor 3871f7c fd97b5b; 9fe7889 5547134 |
 | 81 | 4.5 | Confirmation protocol published with results | `appears publicly only together with its results (`e2078e0`)` | git log --diff-filter=A reports/publication_stage/confirmation/protocol.json |
 | 82 | 4.1 | Classic RDP conversion of the executed mechanisms | `would report about 2.34 and 8.8 for the same mechanisms` | recomputed from accounting (sigma, q, steps) with Opacus compute_rdp and the classic conversion |
+| 83 | Table 3 | hashed: epsilon_source by tolerance | `\| Hashed \| Fixed recipe, ε only, source \| 0 / 1 \| 0 / 10 \| 13 / 20 \|` | reports/configuration_selection/constraint_sensitivity.json (research/configuration_selection/constraint_sensitivity.py) |
+| 84 | Table 3 | hashed: joint_recipe_source by tolerance | `\| Hashed \| Joint recipe, source \| 18 / 12 \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/constraint_sensitivity.json (research/configuration_selection/constraint_sensitivity.py) |
+| 85 | Table 3 | hashed: joint_recipe_shift by tolerance | `\| Hashed \| Joint recipe, shift-aware \| 20 / 15 \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/constraint_sensitivity.json (research/configuration_selection/constraint_sensitivity.py) |
+| 86 | Table 3 | digits: epsilon_source by tolerance | `\| Digits \| Fixed recipe, ε only, source \| 0 / 2 \| 1 / 17 \| 20 / 20 \|` | reports/configuration_selection/constraint_sensitivity.json (research/configuration_selection/constraint_sensitivity.py) |
+| 87 | Table 3 | digits: joint_recipe_source by tolerance | `\| Digits \| Joint recipe, source \| 20 / 14 \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/constraint_sensitivity.json (research/configuration_selection/constraint_sensitivity.py) |
+| 88 | Table 3 | digits: joint_recipe_shift by tolerance | `\| Digits \| Joint recipe, shift-aware \| 20 / 15 \| 20 / 20 \| 20 / 20 \|` | reports/configuration_selection/constraint_sensitivity.json (research/configuration_selection/constraint_sensitivity.py) |
+| 89 | 5.3 | Floor slack of bounded joint selections | `cleared it by at least 0.1031 AUC` | reports/configuration_selection/constraint_sensitivity.json (research/configuration_selection/constraint_sensitivity.py) |
+| 90 | 5.3 | Gap slack of bounded joint selections | `smallest remaining gap slack in joint search was 0.0027–0.0046 AUC (median 0.0120–0.0159)` | reports/configuration_selection/constraint_sensitivity.json (research/configuration_selection/constraint_sensitivity.py) |
+| 91 | 5.3 | Selected failures of source-only joint search at tau 0.02 | `Source-only joint search had 8 (hashed) and 6 (digits) selected failures out of 20 under point estimates, and 2 (hashed) under bounds` | reports/configuration_selection/constraint_sensitivity.json (research/configuration_selection/constraint_sensitivity.py) |
+| 92 | 5.3 | Paired shift-aware gains at tau 0.02, point | `paired gains were +0.15 [−0.1721, 0.4110] (hashed) and +0.05 [−0.1961, 0.2793] (digits)` | reports/configuration_selection/constraint_sensitivity.json (research/configuration_selection/constraint_sensitivity.py) |
+| 93 | 5.3 | Budget chosen by shift-aware search at tau 0.02, point | `still choosing ε = 2 in 19 and 20 of 20 cases` | reports/configuration_selection/constraint_sensitivity.json (research/configuration_selection/constraint_sensitivity.py) |
+| 94 | 5.3 | Paired shift-aware gain at tau 0.02, bounds (hashed) | `the hashed gain was +0.10 [−0.1882, 0.3486], but there it chose the weaker ε = 8 in 18 of 20 cases` | reports/configuration_selection/constraint_sensitivity.json (research/configuration_selection/constraint_sensitivity.py) |

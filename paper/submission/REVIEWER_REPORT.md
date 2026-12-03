@@ -162,6 +162,18 @@ accuracy of detail. "Fixed" means fixed in this revision.
    share initialization, Poisson batches and the noise seed. That is good for
    paired comparison but means candidates are not independent draws. The
    unit of replication is the seed. *Fix:* stated in 4.1 and 4.5.
+11. **Conclusions depend on the frozen tolerance (reported; post hoc).** A
+   re-analysis of the saved metrics
+   (`research/configuration_selection/constraint_sensitivity.py`) reapplies
+   the selection rule for τ ∈ {0.02, 0.03, 0.05} and f ∈ {0.65, 0.70, 0.75}.
+   It reproduces the committed decisions exactly at τ = 0.03, f = 0.70. The
+   floor never binds. At τ = 0.05 the fixed baseline recovers (13–20/20). At
+   τ = 0.02 selected models do fail externally, and shift-aware search is
+   never worse than source-only, with paired gains of 0 to +0.15, all
+   intervals including 0. So "yield comes from abstention" and "no
+   shift-aware gain" hold at the frozen tolerance only. *Fix:* new Table 3
+   and paragraph in 5.3, abstract qualification, Discussion and Limitations;
+   all labelled post hoc and exploratory.
 
 ### Minor
 

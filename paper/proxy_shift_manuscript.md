@@ -18,8 +18,10 @@ across two feature representations), the frozen primary rule searched one
 fixed recipe at clipping norm 1 with uncertainty bounds. It produced
 successful recommendations in 0/20 and 1/20 seed cases. Joint search over
 clipping norm and recipe succeeded in 20/20 under every validation rule, and
-shift-aware validation added no yield. Almost every recommendation made also
-passed externally, so yield differences come from abstention.
+shift-aware validation added no yield. At this tolerance almost every
+recommendation made also passed externally, so yield differences come from
+abstention. A post hoc re-analysis shows both conclusions depend on the 0.03
+tolerance.
 
 A 400-fit supplement shows that one fixed recipe at clipping norm 5 already
 achieves 19/20 or 20/20 under the asymptotic bounds. There, shift-aware
@@ -418,6 +420,43 @@ succeeded in 20/20 under both representations. All margins (0, 0.005, 0.01,
 0.02) are reported in the released artefacts; none was chosen using test
 outcomes.
 
+**Post hoc sensitivity to the constraints.** The tolerance and floor were
+frozen before scoring. After the results were known, we re-applied the same
+selection rule to the saved validation metrics for τ ∈ {0.02, 0.03, 0.05}
+and f ∈ {0.65, 0.70, 0.75}, and scored the choices on the saved test metrics.
+Nothing was retrained. At the frozen values the re-analysis reproduces
+Table 2 exactly. The floor never binds: no outcome in Table 3 changes
+across f, and every model selected by bounded joint search cleared it by at
+least 0.1031 AUC in both test states. The tolerance matters (Table 3).
+
+| Representation | Policy | τ = 0.02 | τ = 0.03 (frozen) | τ = 0.05 |
+|---|---|---:|---:|---:|
+| Hashed | Fixed recipe, ε only, source | 0 / 1 | 0 / 10 | 13 / 20 |
+| Hashed | Joint recipe, source | 18 / 12 | 20 / 20 | 20 / 20 |
+| Hashed | Joint recipe, shift-aware | 20 / 15 | 20 / 20 | 20 / 20 |
+| Digits | Fixed recipe, ε only, source | 0 / 2 | 1 / 17 | 20 / 20 |
+| Digits | Joint recipe, source | 20 / 14 | 20 / 20 | 20 / 20 |
+| Digits | Joint recipe, shift-aware | 20 / 15 | 20 / 20 | 20 / 20 |
+
+: Post hoc successful yield out of 20 by gap tolerance τ (floor 0.70),
+bounds / point estimates.
+
+Two conclusions depend on the frozen tolerance. First, at τ = 0.05 the fixed
+baseline recovers, so the primary contrast largely reflects how close the
+norm-1 clipping gap (0.02884) sits to τ = 0.03. Second, at τ = 0.02 selected
+recommendations do fail externally. Source-only joint search had 8 (hashed)
+and 6 (digits) selected failures out of 20 under point estimates, and 2
+(hashed) under bounds. Shift-aware joint search never did worse. Under point
+estimates its paired gains were +0.15 [−0.1721, 0.4110] (hashed) and +0.05
+[−0.1961, 0.2793] (digits), while still choosing ε = 2 in 19 and 20 of 20
+cases. Under bounds the hashed gain was +0.10 [−0.1882, 0.3486], but there
+it chose the weaker ε = 8 in 18 of 20 cases. Every interval includes zero.
+These are exploratory observations, not tested hypotheses.
+
+At the frozen constraints, the external margin of selected models was thin on
+the gap and wide on the floor. Under bounds, the smallest remaining gap slack
+in joint search was 0.0027–0.0046 AUC (median 0.0120–0.0159).
+
 ### 5.4 Supplement: published automatic clipping and fixed norms
 
 This supplement was designed after the replication outcomes were known and
@@ -465,7 +504,7 @@ coverage 0.880, 0.945 and 0.980 in three Gaussian clustered scenarios
 (Monte Carlo SE 0.0230, 0.0161, 0.0099). A fresh simulation (seed 20261002,
 200 draws per scenario) repeated the scenarios and added the concentration
 bound. One rare-label draw had fewer than 20 records per class and is
-excluded by the validity rule. Table 4 gives the results.
+excluded by the validity rule. Table 5 gives the results.
 
 | Prevalence / households | Sandwich coverage | Exact 95% interval | Concentration coverage | Mean gap radius: sandwich / concentration |
 |---|---:|---|---:|---|
@@ -478,7 +517,7 @@ excluded by the validity rule. Table 4 gives the results.
 The rare-label undercoverage reproduces: the sandwich rule is an asymptotic
 heuristic, not a calibrated certificate. The concentration bound covered every
 valid draw, with exact lower 95% limits of about 0.982. Its gap radii are about
-8 to 12 times wider, and on ACS it abstained in every case (Table 3).
+8 to 12 times wider, and on ACS it abstained in every case (Table 4).
 Neither rule gives useful, calibrated certification here.
 
 The ACS validation cohorts are far from the failing regime. Positive rates
@@ -504,7 +543,10 @@ supplement, shift-aware search gained one case of 20 in the digit
 representation (interval [−0.1961, 0.2793]), which is consistent with no
 effect and too small to establish a benefit. Shift-aware validation
 sometimes recommended the weaker ε = 8 where source-only search had found an
-ε = 2 candidate that also passed externally. A noise-only reading of
+ε = 2 candidate that also passed externally. These statements hold at the
+frozen tolerance. Post hoc, at τ = 0.02, selected models do fail externally,
+and shift-aware validation avoided some of those failures without a
+significant difference (Section 5.3). A noise-only reading of
 the norm-1 failures would be wrong. In the 2018 pilot more than half of
 per-example gradients were clipped at norm 1, and in the 2017 replication
 the base MLP's clipping gap alone nearly exhausted the tolerance.
@@ -522,7 +564,8 @@ the pilot had already shown to sit near the tolerance, and under bounds it
 carries the full search's 360-endpoint penalty. The primary contrast
 therefore measures how badly a poor fixed configuration fares against search
 under that design, not an intrinsic benefit of search. The supplement's fixed
-norm-5 result makes this explicit.
+norm-5 result makes this explicit, and post hoc the fixed baseline recovers at
+τ = 0.05.
 
 ## 7. Limitations
 
@@ -543,6 +586,8 @@ norm-5 result makes this explicit.
 * **Design.** The primary baseline (fixed recipe, norm 1) was chosen with
   knowledge of the pilot, and under bounds it carries the full search's
   360-endpoint family, so the primary contrast is design-dependent (Section 6).
+  The headline conclusions also depend on the frozen gap tolerance τ = 0.03
+  (Section 5.3).
   The supplement's states and year were already known when it was designed,
   and no protocol is independently registered. Several descriptive contrasts
   are unadjusted for multiplicity.

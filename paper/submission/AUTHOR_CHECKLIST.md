@@ -7,7 +7,7 @@ anything.
 ## 1. Scientific claims
 
 - [ ] **(you)** Read the PDF end to end. Explain in your own words each claim
-      in the abstract and each result in Tables 2–4.
+      in the abstract and each result in Tables 2–5.
 - [ ] **(you)** Agree or disagree with the headline reading:
   - availability depends on clipping configuration and the uncertainty rule;
   - the replication shows no shift-aware gain;
