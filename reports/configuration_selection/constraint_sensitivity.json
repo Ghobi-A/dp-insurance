@@ -1,0 +1,1537 @@
+{
+  "status": "post hoc; frozen-constraint cases reproduced exactly",
+  "frozen": {
+    "tau": 0.03,
+    "floor": 0.7
+  },
+  "grid": [
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.65,
+      "policy": "epsilon_source",
+      "selected": 2,
+      "successful": 1,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.65,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 12,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.65,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 15,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.65,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 12,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.7,
+      "policy": "epsilon_source",
+      "selected": 2,
+      "successful": 1,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.7,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 12,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.7,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 15,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.7,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 12,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.75,
+      "policy": "epsilon_source",
+      "selected": 2,
+      "successful": 1,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.75,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 12,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.75,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 15,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.75,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 12,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.65,
+      "policy": "epsilon_source",
+      "selected": 10,
+      "successful": 10,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.65,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.65,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.65,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.7,
+      "policy": "epsilon_source",
+      "selected": 10,
+      "successful": 10,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.7,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.7,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.7,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.75,
+      "policy": "epsilon_source",
+      "selected": 10,
+      "successful": 10,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.75,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.75,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.75,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.65,
+      "policy": "epsilon_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.65,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.65,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.65,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.7,
+      "policy": "epsilon_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.7,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.7,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.7,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.75,
+      "policy": "epsilon_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.75,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.75,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.75,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.65,
+      "policy": "epsilon_source",
+      "selected": 0,
+      "successful": 0,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.65,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 18,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.65,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.65,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 18,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.7,
+      "policy": "epsilon_source",
+      "selected": 0,
+      "successful": 0,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.7,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 18,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.7,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.7,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 18,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.75,
+      "policy": "epsilon_source",
+      "selected": 0,
+      "successful": 0,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.75,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 18,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.75,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.75,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 18,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.65,
+      "policy": "epsilon_source",
+      "selected": 0,
+      "successful": 0,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.65,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.65,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.65,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.7,
+      "policy": "epsilon_source",
+      "selected": 0,
+      "successful": 0,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.7,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.7,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.7,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.75,
+      "policy": "epsilon_source",
+      "selected": 0,
+      "successful": 0,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.75,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.75,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.75,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.65,
+      "policy": "epsilon_source",
+      "selected": 13,
+      "successful": 13,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.65,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.65,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.65,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.7,
+      "policy": "epsilon_source",
+      "selected": 13,
+      "successful": 13,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.7,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.7,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.7,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.75,
+      "policy": "epsilon_source",
+      "selected": 13,
+      "successful": 13,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.75,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.75,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.75,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.65,
+      "policy": "epsilon_source",
+      "selected": 5,
+      "successful": 2,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.65,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 14,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.65,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 15,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.65,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 14,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.7,
+      "policy": "epsilon_source",
+      "selected": 5,
+      "successful": 2,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.7,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 14,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.7,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 15,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.7,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 14,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.75,
+      "policy": "epsilon_source",
+      "selected": 5,
+      "successful": 2,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.75,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 14,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.75,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 15,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.02,
+      "floor": 0.75,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 14,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.65,
+      "policy": "epsilon_source",
+      "selected": 19,
+      "successful": 17,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.65,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.65,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.65,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.7,
+      "policy": "epsilon_source",
+      "selected": 19,
+      "successful": 17,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.7,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.7,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.7,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.75,
+      "policy": "epsilon_source",
+      "selected": 19,
+      "successful": 17,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.75,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.75,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.03,
+      "floor": 0.75,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.65,
+      "policy": "epsilon_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.65,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.65,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.65,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.7,
+      "policy": "epsilon_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.7,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.7,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.7,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.75,
+      "policy": "epsilon_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.75,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.75,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.05,
+      "floor": 0.75,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.65,
+      "policy": "epsilon_source",
+      "selected": 0,
+      "successful": 0,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.65,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.65,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.65,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.7,
+      "policy": "epsilon_source",
+      "selected": 0,
+      "successful": 0,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.7,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.7,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.7,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.75,
+      "policy": "epsilon_source",
+      "selected": 0,
+      "successful": 0,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.75,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.75,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.02,
+      "floor": 0.75,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.65,
+      "policy": "epsilon_source",
+      "selected": 1,
+      "successful": 1,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.65,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.65,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.65,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.7,
+      "policy": "epsilon_source",
+      "selected": 1,
+      "successful": 1,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.7,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.7,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.7,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.75,
+      "policy": "epsilon_source",
+      "selected": 1,
+      "successful": 1,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.75,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.75,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.03,
+      "floor": 0.75,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.65,
+      "policy": "epsilon_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.65,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.65,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.65,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.7,
+      "policy": "epsilon_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.7,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.7,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.7,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.75,
+      "policy": "epsilon_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.75,
+      "policy": "joint_clip_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.75,
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.05,
+      "floor": 0.75,
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "successful": 20,
+      "cases": 20
+    }
+  ],
+  "external_slack_bounded_margin0": [
+    {
+      "representation": "hashed",
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "gap_slack_min": 0.00436116544514939,
+      "gap_slack_median": 0.012507094038747307,
+      "floor_slack_min": 0.10309994566073322,
+      "floor_slack_median": 0.11281000383188233
+    },
+    {
+      "representation": "hashed",
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "gap_slack_min": 0.004644963434772359,
+      "gap_slack_median": 0.015675461320736134,
+      "floor_slack_min": 0.10680982612477596,
+      "floor_slack_median": 0.1175975312272109
+    },
+    {
+      "representation": "digits",
+      "policy": "joint_recipe_source",
+      "selected": 20,
+      "gap_slack_min": 0.0026831264071439376,
+      "gap_slack_median": 0.01198284518269302,
+      "floor_slack_min": 0.11211999136155226,
+      "floor_slack_median": 0.12981338739769033
+    },
+    {
+      "representation": "digits",
+      "policy": "joint_recipe_shift",
+      "selected": 20,
+      "gap_slack_min": 0.0026831264071439376,
+      "gap_slack_median": 0.015920365373229467,
+      "floor_slack_min": 0.11449349165341816,
+      "floor_slack_median": 0.13214257434517623
+    }
+  ],
+  "shift_minus_source_at_tau_0.02": [
+    {
+      "representation": "hashed",
+      "bounds": true,
+      "tau": 0.02,
+      "source_selected_failures": 2,
+      "shift_selected_eps2": 2,
+      "discordant_wins": 2,
+      "discordant_losses": 0,
+      "difference": 0.1,
+      "ci95_lower": -0.1882238182512901,
+      "ci95_upper": 0.34863651816586094
+    },
+    {
+      "representation": "hashed",
+      "bounds": false,
+      "tau": 0.02,
+      "source_selected_failures": 8,
+      "shift_selected_eps2": 19,
+      "discordant_wins": 3,
+      "discordant_losses": 0,
+      "difference": 0.15,
+      "ci95_lower": -0.17209066849777857,
+      "ci95_upper": 0.41098245820688856
+    },
+    {
+      "representation": "digits",
+      "bounds": true,
+      "tau": 0.02,
+      "source_selected_failures": 0,
+      "shift_selected_eps2": 0,
+      "discordant_wins": 0,
+      "discordant_losses": 0,
+      "difference": 0.0,
+      "ci95_lower": -0.19675967970462552,
+      "ci95_upper": 0.19675967970462552
+    },
+    {
+      "representation": "digits",
+      "bounds": false,
+      "tau": 0.02,
+      "source_selected_failures": 6,
+      "shift_selected_eps2": 20,
+      "discordant_wins": 1,
+      "discordant_losses": 0,
+      "difference": 0.05,
+      "ci95_lower": -0.19613093833502696,
+      "ci95_upper": 0.27932249020359623
+    }
+  ]
+}
