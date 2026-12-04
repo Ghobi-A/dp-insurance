@@ -2,11 +2,12 @@
 
 ## Origin
 
-The dataset is the widely used *Medical Cost Personal Dataset* popularised by
-Brett Lantz's *Machine Learning with R* and redistributed on Kaggle
-(`mirichoi0218/insurance`). It is a teaching dataset of simulated / composite
-US health-insurance billing records, not a real clinical or actuarial extract.
-A copy is versioned in this repository at `data/insurance.csv`.
+The *Medical Cost Personal Dataset* was distributed as teaching material and
+is attributed to Brett Lantz's *Machine Learning with R*. The benchmark file
+matches version 1 of Miri Choi's Kaggle distribution byte for byte. Neither
+the collection process nor synthetic status could be verified from primary
+provenance. It serves as a teaching benchmark. See [acquisition and source
+terms](../data/README.md) and the [release audit](DATA_RELEASE_AUDIT.md).
 
 ## Size
 
