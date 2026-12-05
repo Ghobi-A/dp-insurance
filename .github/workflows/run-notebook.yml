@@ -78,8 +78,11 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: benchmark-smoke
+        # The run-level metrics and figures are sufficient to review the smoke test.
         path: |
-          smoke-results
+          smoke-results/summary.csv
+          smoke-results/tidy_results.csv
+          smoke-results/dpsgd_metadata.json
           smoke-reports
 
   notebook:
