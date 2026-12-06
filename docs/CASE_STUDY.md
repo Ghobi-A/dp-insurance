@@ -1,3 +1,5 @@
+> Historical cross-programme case study. For the current insurance evidence and interpretation, see the [December working paper](../paper/insurance-working-paper/working_paper.pdf) and [release validation](PORTFOLIO_RELEASE_VALIDATION.md).
+
 # Case study: measuring the cost and limits of differential privacy, honestly
 
 **Ghobi A. · MSc project extended into a reproducible research codebase · Python, PyTorch, Opacus, scikit-learn**

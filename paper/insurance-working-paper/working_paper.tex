@@ -1,0 +1,170 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[top=22mm,bottom=21mm,left=18mm,right=18mm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,amsmath,xcolor,balance}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\usepackage[pdfusetitle,colorlinks=true,allcolors=blue!40!black]{hyperref}
+
+\definecolor{ink}{HTML}{17283A}
+\definecolor{ruleblue}{HTML}{315889}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\columnsep}{6mm}
+\setlength{\textfloatsep}{11pt plus 3pt minus 2pt}
+\setlength{\floatsep}{10pt plus 3pt minus 2pt}
+\setlength{\intextsep}{10pt plus 3pt minus 2pt}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\textfraction}{.10}
+\setlength{\abovecaptionskip}{5pt}
+\urlstyle{same}
+\newcommand{\evidencebase}{https://github.com/Ghobi-A/dp-insurance/blob/dd3817aa30d190fd11cdd6aab8905213fb2761eb}
+\newcommand{\chart}[2]{\begin{center}
+  \includegraphics[width=\linewidth]{figures/#1.pdf}
+  \captionof{figure}{#2}
+\end{center}}
+\newcommand{\cint}[3]{\ensuremath{#1\;[#2,\,#3]}}
+
+\title{Auditing Differential Privacy in Machine Learning\texorpdfstring{\\[3pt]}{ }{\large Predictive Utility, Proxy Dependence and Membership Inference}}
+\author{Ghobikan Aravindan}
+\date{Independent Research \\ Working Paper --- December 2026}
+
+\begin{document}
+\raggedbottom
+\color{ink}
+\twocolumn[{%
+\begin{center}
+{\LARGE Auditing Differential Privacy in Machine Learning\par}
+{\large Predictive Utility, Proxy Dependence and Membership Inference\par}
+\vspace{8pt}
+{\normalsize Ghobikan Aravindan\par}
+{\small Independent Research \enspace\textbullet\enspace Working Paper --- December 2026\par}
+\end{center}
+\vspace{2pt}
+\noindent\textcolor{ruleblue}{\rule{\linewidth}{.5pt}}
+
+\begin{center}
+\begin{minipage}{.88\textwidth}
+\small
+\textbf{Abstract.}\enspace
+This working paper revisits an insurance benchmark in which unusually high predictive performance concealed dependence on a feature that would be unavailable for the intended early prediction. Across five repeated splits, the best mean smoker-classification ROC-AUC was 0.993 with insurance charges and 0.537 without them. Within gradient boosting, the corresponding drop was from 0.993 to 0.528. On a corrected high-cost task, gradient boosting reached 0.953 and differentially private stochastic gradient descent (DP-SGD) reached 0.933 at achieved $\varepsilon=0.493$ and $\delta=10^{-5}$. The accountant for this benchmark covers training on prepared records. A separate prospectively specified membership study used 576 model fits. Its primary offline likelihood-ratio attack (LiRA) did not establish an improvement over the baseline ($\Delta$AUC $=+0.0015$, 95\% CI [$-0.0022$, $+0.0052$]). Both attacks detected a small aggregate membership signal under DP-SGD at achieved $\varepsilon$ near 8 and 2. At a 1\% false-positive ceiling, mean true-positive rates were approximately 1.1--1.5\%, giving weak evidence for practical identification. Across both audits, what the results could establish depended on feature availability, the scope of accounting and the sensitivity of the experiment.
+\end{minipage}
+\end{center}
+\vspace{7pt}
+}]
+
+\section{Introduction}
+The original MSc project asked how much utility could survive private training. Its strong smoker classifier relied on a billing feature that would be unavailable for the intended early prediction. The privacy audit raised a related issue. The initial study did not pass its detection rule at finite budgets, yet that rule had limited sensitivity to the observed effects.
+
+This paper follows three investigations on the same teaching table: remove the charges proxy, measure utility on a corrected high-cost target, and randomise membership to compare two offline attacks. The studies report ROC-AUC for different quantities.
+
+\section{Related work}
+Kaufman et al. frame data leakage around information that should be unavailable at prediction time \cite{kaufman}. Abadi et al. introduce private deep learning based on clipping per-example gradients and adding calibrated noise \cite{abadi}. Rényi differential privacy tracks loss across training steps \cite{mironov}. Opacus implements this accounting for PyTorch \cite{opacus}.
+
+Shokri et al. established shadow-model membership inference \cite{shokri}. Yeom et al. relate it to generalisation and propose a loss-based rule \cite{yeom}. Carlini et al. use per-example likelihood ratios and emphasise the low-false-positive region \cite{carlini}. This work applies those ideas to an earlier audit with limited statistical power.
+
+\section{Original methodology audit}
+\textbf{Data and timing.} The Medical Cost Personal dataset contains 1,338 rows and seven fields: age, sex, BMI, number of children, smoker status, region and billed charges \cite{insurance}. The source attributes the table to teaching material associated with Brett Lantz. Its collection or generation process and its relationship to a defined insured population were unverified. In an early screening scenario, billed charges would be downstream of the decision. Their association with smoking could make smoking status easy to infer on held-out rows while offering little guidance on predicting it before charges exist. The table cannot distinguish underwriting, pricing, medical utilisation or dataset construction as explanations for that association.
+
+\textbf{What the audit changes.} A correlation carried across train and test splits can be genuine within the table and still fail the feature-availability requirement. This experiment diagnoses a feature proxy under a stated deployment timeline. It does not demonstrate contamination between the train and test partitions. In a setting where charges were genuinely already observed and authorised for use, the same ranking exercise would answer a different question.
+
+\textbf{Same family and best available comparisons.} On seeds 0--4, both smoker tasks use the same stratified split procedure and remove the target from the predictors. Removing charges leaves gradient boosting at 0.528 [0.500, 0.557] versus 0.993 [0.991, 0.994] with charges. The best remaining mean among the evaluated recipes is 0.537 [0.489, 0.584] from logistic regression. Reporting both comparisons distinguishes the same-family feature ablation from best-observed model selection. The overlapping near-chance results do not establish a clear winner among the no-charges models.
+
+\chart{01-proxy-dependence}{Smoker prediction with and without billed charges. Points are mean held-out ROC-AUC across five seeds and whiskers are 95\% repeated-seed $t$ intervals. The dashed line marks chance ranking.}
+
+\textbf{Corrected prediction question.} The high-cost benchmark predicts whether observed charges will exceed a median threshold estimated on the training split. Charges are used to form the outcome, then omitted from the predictors. Other fields, including smoking status, remain. This is a different supervised task with an explicit feature-availability assumption and no timestamped deployment validation.
+
+\section{Corrected benchmark and predictive utility}
+Each seed holds out 268 rows for testing and splits the remaining rows into 856 training and 214 validation rows. For high cost, rows are split before labels are constructed. The training median is applied to all three partitions. Numeric scaling and categorical vocabularies are fitted on training rows. The high-cost test set is held out from fitting, and the ordinary MLP uses validation-based early stopping. The benchmark compares a dummy, logistic regression, an RBF SVM, histogram gradient boosting, a non-private MLP and a DP-SGD MLP. ROC-AUC measures how well a model ranks a randomly selected high-cost row above a lower-cost row, with ties split equally.
+
+\begin{center}
+\captionof{table}{High-cost prediction across five repeated seeds. Brackets give 95\% $t$ intervals. $\varepsilon$ is the achieved RDP-accounted budget at $\delta=10^{-5}$.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Model & Achieved $\varepsilon$ & Test ROC-AUC \\
+\midrule
+Dummy & --- & \cint{0.500}{0.500}{0.500} \\
+Logistic regression & --- & \cint{0.944}{0.927}{0.962} \\
+RBF SVM & --- & \cint{0.947}{0.929}{0.966} \\
+Histogram gradient boosting & --- & \cint{0.953}{0.941}{0.966} \\
+Non-private MLP & --- & \cint{0.952}{0.936}{0.967} \\
+DP-SGD MLP & 0.493 & \cint{0.933}{0.909}{0.957} \\
+DP-SGD MLP & 1.998 & \cint{0.944}{0.927}{0.960} \\
+DP-SGD MLP & 5.996 & \cint{0.945}{0.928}{0.961} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\chart{02-privacy-utility}{Three measured DP-SGD settings. The dashed line and band show the mean and 95\% repeated-seed interval of the strongest observed non-private recipe (histogram gradient boosting). The vertical axis is zoomed.}
+
+Mean prediction ROC-AUC was 0.020 below the strongest non-private recipe at the tightest tested budget. Differences between displayed recipe means are descriptive. The $t$ intervals summarise pipeline variation from splitting and fitting on a repeatedly reused dataset. They do not establish population uncertainty or equivalence. The ordinary MLP uses Adam and early stopping, while the private MLP uses a fixed-budget SGD recipe with clipping and Poisson sampling. Differences between those recipes cannot be assigned exclusively to privacy noise.
+
+The formal guarantee for the reported training mechanism holds under add/remove adjacency on one \emph{prepared feature/label tuple} for a fit. The data-dependent scaler, vocabulary and training median have no separate privacy budget. A single raw row can affect the encoding of many prepared rows. Fitting these quantities on the training set protects evaluation integrity, but it does not extend the accountant to the raw-record pipeline.
+
+\section{Prospective membership inference study}
+\textbf{Design.} The protocol was committed before confirmatory training (16 November 2026, \href{https://github.com/Ghobi-A/dp-insurance/commit/571e384332886d9803c17a72d89e96381edfd4cd}{commit 571e384}) following pilot work. It kept the insurance table and fixed the high-cost cutoff at 9,382.033, the median of the public table, before membership randomisation. Numeric bounds and the categorical encoding were also fixed. The architecture was a ReLU MLP with 128, 128 and 64 hidden units trained for 400 epochs to give the audit a deliberately memorising baseline.
+
+\textbf{Experimental units.} Four conditions each used 16 target models for inference and 128 shadow models for attack calibration, for $4(16+128)=576$ fits. Each target's training set was an independent, uniformly random half of the table, with 669 members and 669 non-members. The shadows formed 64 random complementary pairs per condition. In a prefix of $K$ shadows, with $K$ even, every record was absent from exactly $K/2$. The same split and seed schedule was used across conditions. All 576 saved model outputs passed the study's identity inventory.
+
+\begin{center}
+\captionof{table}{LiRA training conditions. The achieved privacy budgets use $\delta=10^{-5}$ and the executed Poisson rate $1/11$ over 4,400 updates per private fit.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Condition & Sampling & Clipping & Achieved $\varepsilon$ \\
+\midrule
+Non-private & Shuffled & None & --- \\
+Clipping only, $\sigma=0$ & Poisson & $C=1$ & --- \\
+DP-SGD near 8 & Poisson & $C=1$ & 7.995 \\
+DP-SGD near 2 & Poisson & $C=1$ & 1.993 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Attack comparison.} Offline LiRA estimates how unusual a candidate's score is under models that did not train on that candidate. Both predeclared variants fit per-record variance. The baseline uses raw loss and 11 OUT observations per record (22 shadows), while the primary uses logit confidence and 64 OUT observations (128 shadows). The contrast changes the statistic and shadow count together. The endpoint is the mean paired target-level AUC difference at $\varepsilon\approx8$, with success defined by a 95\% interval above zero.
+
+\chart{03-membership-auc}{Mean attack ROC-AUC, with 95\% $t$ intervals over 16 targets per condition. The dashed line marks chance membership ranking. The axis is zoomed. Shared examples and shadows limit generalisation of the intervals to new tables or shadow banks.}
+
+\section{Statistical interpretation and privacy boundaries}
+\textbf{Primary endpoint.} At achieved $\varepsilon=7.995$, the paired mean gain was $+0.0015$ AUC, with a 95\% interval of [$-0.0022$, $+0.0052$]. A two-sided sign-flip test, enumerating the $2^{16}$ sign assignments under the paired symmetry assumption, gave $p=0.376$. The interval crosses zero, so the prespecified improvement was not established. This result gives no general equivalence guarantee for the two attacks.
+
+\chart{04-primary-contrast}{Primary minus baseline attack AUC at achieved $\varepsilon=7.995$. The interval is a paired target-level 95\% $t$ interval. The vertical line marks zero improvement.}
+
+\textbf{Aggregate detection.} The detection analysis combined target AUC deviations from 0.5 with a one-sided Stouffer procedure and a Holm adjustment over the four conditions within each attack. Both variants were above chance in all four conditions. The primary mean AUC was 0.5330 [0.5261, 0.5400] at $\varepsilon\approx8$ and 0.5263 [0.5189, 0.5337] at $\varepsilon\approx2$. Baseline AUCs were 0.5316 [0.5241, 0.5391] and 0.5256 [0.5169, 0.5343]. The normal-approximation test relies on the randomised membership design. Reassigning each target to a different target's membership vector returned mean control AUCs close to 0.5. The controls share labels across cells and are a diagnostic for this pipeline.
+
+\textbf{Earlier non-detection.} The preceding three-seed noise ladder required mean attack AUC of at least 0.55, every seed above chance and two seed-level rejections after multiplicity control. None of its finite-$\varepsilon$ conditions passed. A later simulation estimated roughly 4--32\% detection probability around the observed finite-budget effect sizes under its binormal assumptions. The prospective experiment uses more targets, independently randomised target membership and a pooled test. Its training set size, encoding and calibration differ, so it does not measure an AUC change relative to the ladder. The two outcomes show why the sensitivity of the rule matters when interpreting a failed detection.
+
+\textbf{Low false-positive rates.} Across the two DP-SGD conditions and both attacks, mean TPR at a 1\% FPR ceiling ranged from 1.09\% to 1.49\%. The primary attack gave 1.36\% [0.98\%, 1.74\%] at $\varepsilon\approx8$ and 1.09\% [0.86\%, 1.32\%] at $\varepsilon\approx2$. With 669 non-members, the allowance is six false positives at 1\% and zero at 0.1\%. No low-FPR null test was specified. These descriptive rates provide weak evidence for confidently identifying individual members at those operating points.
+
+\textbf{Formal accounting.} A score can rank members slightly above non-members under DP-SGD while the training mechanism satisfies its per-fit privacy bound. The prospective study conditions on a public, fixed, row-wise encoding and uses add/remove adjacency for the accountant. The attack instead uses balanced, fixed-size random halves. It yields neither an empirical lower bound on $\varepsilon$ nor a test that the reported guarantee was violated. The guarantee is per fit. The repeated models, scores, predictions and analysis outputs are outside that accounting.
+
+\section{Limitations}
+The three investigations use one small table with uncertain population provenance. The utility comparison uses five reused-data splits and compares different optimiser schedules. The membership study covers one deliberately memorising architecture and a family of offline attacks. Its confidence intervals condition on the shared candidate pool and shadow bank. They cannot quantify what a new population, model class or attack might do. The pilot preceded a locally prospective freeze rather than independent preregistration. Weak low-FPR performance and fixed-size membership limit stronger auditing claims. These results do not support clinical, pricing, underwriting or subgroup-fairness conclusions.
+
+\section{Conclusion}
+The biggest changes in what this project could claim came from changing the evaluation. Removing charges addressed the prediction-time question that ROC-AUC had obscured. Randomising membership across more targets and using a test sensitive to small effects exposed an aggregate signal that the earlier rule had little chance of finding. The more elaborate attack failed its primary comparison. A credible audit says what information each model can use, which release the accountant covers and which effects the experiment had a fair chance of detecting.
+
+\clearpage
+\balance
+\section{Code and reproducibility}
+The \href{https://github.com/Ghobi-A/dp-insurance}{project repository} contains the benchmark and audit procedures, their recorded configuration and the aggregate results. The utility values come from \href{\evidencebase/reports/benchmark_report.md}{the five-seed benchmark report}. The attack values and design come from \href{\evidencebase/reports/lira_validation/v1/summary.csv}{the prospective summary} and \href{\evidencebase/docs/LIRA_VALIDATION_PROTOCOL.md}{the frozen protocol}. The companion figure script recomputes utility and attack intervals, the paired test and aggregate detection from frozen outputs. The \href{\evidencebase/docs/STATISTICAL_REVIEW.md}{October statistical review} documents the ladder's sensitivity analysis. The ACS census income configuration-selection research is a separate study. This paper received AI assistance with drafting and verification and has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{1pt}
+\bibitem{kaufman} S. Kaufman, S. Rosset, C. Perlich, and O. Stitelman. Leakage in data mining: Formulation, detection, and avoidance. \emph{ACM Transactions on Knowledge Discovery from Data}, 6(4), 2012. \href{https://doi.org/10.1145/2382577.2382579}{doi:10.1145/2382577.2382579}.
+\bibitem{abadi} M. Abadi et al. Deep learning with differential privacy. \emph{ACM CCS}, 2016. \href{https://arxiv.org/abs/1607.00133}{arXiv:1607.00133}.
+\bibitem{mironov} I. Mironov. Rényi differential privacy. \emph{IEEE CSF}, 2017. \href{https://arxiv.org/abs/1702.07476}{arXiv:1702.07476}.
+\bibitem{opacus} A. Yousefpour et al. Opacus: User-friendly differential privacy library in PyTorch. 2021. \href{https://arxiv.org/abs/2109.12298}{arXiv:2109.12298}.
+\bibitem{shokri} R. Shokri, M. Stronati, C. Song, and V. Shmatikov. Membership inference attacks against machine learning models. \emph{IEEE Symposium on Security and Privacy}, 2017. \href{https://arxiv.org/abs/1610.05820}{arXiv:1610.05820}.
+\bibitem{yeom} S. Yeom, I. Giacomelli, M. Fredrikson, and S. Jha. Privacy risk in machine learning: Analyzing the connection to overfitting. \emph{IEEE CSF}, 2018. \href{https://ieeexplore.ieee.org/document/8429311}{IEEE 8429311}.
+\bibitem{carlini} N. Carlini, S. Chien, M. Nasr, S. Song, A. Terzis, and F. Tramèr. Membership inference attacks from first principles. \emph{IEEE Symposium on Security and Privacy}, 2022. \href{https://doi.org/10.1109/SP46214.2022.9833649}{doi:10.1109/SP46214.2022.9833649}.
+\bibitem{insurance} M. Choi. Medical Cost Personal Datasets, attributed to B. Lantz's \emph{Machine Learning with R}. \href{https://www.kaggle.com/datasets/mirichoi0218/insurance}{Kaggle dataset listing}, accessed December 2026.
+\end{thebibliography}
+\end{document}

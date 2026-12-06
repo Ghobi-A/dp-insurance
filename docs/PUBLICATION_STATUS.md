@@ -1,4 +1,12 @@
-# Publication correctness status — updated 2026-10-20
+# Publication and research status
+
+**Insurance portfolio working paper (December 2026):** see the
+[paper and editable source](../paper/insurance-working-paper/), the
+[release validation](PORTFOLIO_RELEASE_VALIDATION.md) and the
+[data and artefact audit](DATA_RELEASE_AUDIT.md). The December paper freezes
+the insurance scope around proxy dependence, the corrected utility benchmark
+and the prospective membership study. The academic gates below are kept as
+part of the historical research record.
 
 **ACS decision-audit preprint review (2026-11-30):** the manuscript was revised
 for a public preprint. See the [reviewer report](../paper/submission/REVIEWER_REPORT.md),
